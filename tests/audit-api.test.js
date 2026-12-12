@@ -116,3 +116,12 @@ test('rate limits a single IP after 5 attempts in 10 minutes', async () => {
   for (let i = 0; i < 6; i++) last = await call(h, good(), { ip: '203.0.113.9' });
   assert.equal(last.code, 429);
 });
+
+test('custom software is an accepted area of interest', async () => {
+  process.env.BUILDTRACK_INGEST_KEY = 'btf_test';
+  const calls = mockFetch(() => ok());
+  const b = good(); b.services = ['custom-software', 'admin-automation'];
+  const r = await call(load(), b);
+  assert.equal(r.code, 200);
+  assert.equal(calls[0].body.data.services_of_interest, 'Custom software, Administration automation');
+});

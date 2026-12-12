@@ -21,12 +21,12 @@ const ENUMS = {
   missed_enquiries: ['Often a problem', 'Sometimes a problem', 'Rarely a problem', 'Not sure'],
   admin_time: ['Under 5 hours', '5 to 10 hours', '10 to 20 hours', '20 to 40 hours', 'More than 40 hours', 'Not sure'],
   goals: ['Increase sales', 'Reduce administration', 'Connect systems', 'Improve reporting', 'Increase capacity'],
-  services: ['sales-recovery', 'ai-reception', 'admin-automation', 'connected-systems', 'ai-employees', 'management-intelligence'],
+  services: ['sales-recovery', 'ai-reception', 'admin-automation', 'connected-systems', 'ai-employees', 'management-intelligence', 'custom-software'],
   package_interest: ['', 'Automation Roadmap', 'Individual Automation', 'Business Automation Package', 'Managed Automation'],
 };
 const SERVICE_NAMES = {
   'sales-recovery': 'Sales recovery', 'ai-reception': 'AI reception and customer care', 'admin-automation': 'Administration automation',
-  'connected-systems': 'Connected business systems', 'ai-employees': 'AI employees', 'management-intelligence': 'Management intelligence',
+  'connected-systems': 'Connected business systems', 'ai-employees': 'AI employees', 'management-intelligence': 'Management intelligence', 'custom-software': 'Custom software',
 };
 const LIMITS = { business_name: 160, website: 200, software: 600, challenges: 2000, repetitive_tasks: 2000, goal_notes: 2000, name: 120, email: 200, phone: 40 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
