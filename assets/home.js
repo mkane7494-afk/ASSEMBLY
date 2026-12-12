@@ -15,7 +15,7 @@ if (loader && !start) loader.style.display = 'none';
     if (!r.ok || !/video/.test(r.headers.get('content-type') || '')) return;
     var wrap = document.createElement('div'); wrap.className = 'hero-film'; wrap.setAttribute('aria-hidden', 'true');
     var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto';
-    v.src = '/assets/hero-bezel.mp4'; wrap.appendChild(v); hero.insertBefore(wrap, hero.firstChild);
+    v.poster = '/assets/hero-bezel-poster.jpg'; v.src = '/assets/hero-bezel.mp4'; wrap.appendChild(v); hero.insertBefore(wrap, hero.firstChild);
     v.addEventListener('canplay', function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); wrap.classList.add('on'); hero.classList.add('has-film'); }, { once: true });
     if (motion) g.to(v, { yPercent: 12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
   }).catch(function () {});
