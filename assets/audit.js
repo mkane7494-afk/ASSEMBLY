@@ -123,7 +123,7 @@ Assembly.page(function (A) {
     if (cur < 4) { A.track('audit_step', { step: cur + 1 }); go(cur + 1, true); return; }
     var data = collect();
     busy(true); setStatus('');
-    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 32000);
     fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (res) {

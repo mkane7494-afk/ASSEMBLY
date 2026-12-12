@@ -148,7 +148,8 @@ module.exports = async function handler(req, res) {
   seen.set(token, { at: now, result: null });
 
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 12000);
+  // form-ingest saves the submission and then waits for its routing to finish, which can take 10s+ on a cold start
+  const timer = setTimeout(() => ctl.abort(), 26000);
   try {
     const r = await fetch(INGEST_URL, {
       method: 'POST',
