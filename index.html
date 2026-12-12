@@ -33,8 +33,6 @@
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 /* ---------- hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 65% 55% at 72% 8%,rgba(232,235,240,.08) 0%,rgba(10,10,11,0) 70%),var(--bg)}
-.hero-in{position:relative;z-index:3;padding-top:196px;display:flex;flex-direction:column;gap:52px}
 .hero-eyebrow{display:flex;align-items:center;gap:18px;font-family:var(--wide);font-stretch:125%;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
 .hero-eyebrow span{width:40px;height:1px;background:var(--dim)}
 .hero-h1{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(34px,6.3vw,98px);line-height:1;letter-spacing:-.035em;max-width:1240px}
@@ -51,16 +49,6 @@
 .hero-index b{font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:15px;letter-spacing:-.01em;color:var(--tx)}
 @media (max-width:760px){.hero-eyebrow{letter-spacing:.14em;gap:10px;font-size:10px;white-space:nowrap}.hero-eyebrow span{width:20px}.hero-lede{font-size:16px!important;line-height:1.65!important}.hero-in{padding-top:140px;gap:36px}.hero-lede{font-size:17px}.hero [data-a="bezel"]{right:-420px!important;top:40px!important;opacity:.22!important}.hero-index{grid-template-columns:1fr 1fr}.hero-index a{padding:20px 12px 24px 0}}
 
-.hero-film{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 2.4s cubic-bezier(.2,.7,.1,1)}
-.hero-film video{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
-.hero-film::before,.hero-film::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero-film::before{background:linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,.88) 24%,rgba(10,10,11,.58) 50%,rgba(10,10,11,.3) 100%)}
-.hero-film::after{background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.1) 22%,rgba(10,10,11,.25) 55%,#0A0A0B 96%)}
-.hero-film.on{opacity:1}
-.hero.has-film [data-a="bezel"]{display:none!important}
-.hero.has-film{background:#0A0A0B}
-@media (max-width:760px){.hero-film{height:74vh;inset:0 0 auto 0}.hero-film::before{background:linear-gradient(180deg,rgba(10,10,11,.5) 0%,rgba(10,10,11,.3) 30%,rgba(10,10,11,.72) 62%,#0A0A0B 100%)}.hero-film::after{display:none}.hero-film video{object-position:63% 30%}}
-@media (prefers-reduced-motion:reduce){.hero-film{display:none}}
 
 /* marquee */
 .marq{background:var(--bg);padding:28px 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -77,49 +65,62 @@
 .row p{grid-column:2;margin:0;font-size:16px;line-height:1.7;color:var(--mut);max-width:520px}
 .prob-left{display:flex;flex-direction:column;gap:28px;position:sticky;top:120px}
 
-/* scroll-scrubbed film chapters */
-.seq-sec{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#0A0A0B}
-.seq{position:absolute;inset:0}
-.seq canvas{display:block;width:100%;height:100%}
-.seq-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,11,.82) 0%,rgba(10,10,11,.45) 38%,rgba(10,10,11,0) 65%),linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 14%,rgba(10,10,11,0) 86%,#0A0A0B 100%)}
-.seq-copy{position:relative;z-index:2;height:100%;display:flex;align-items:center}
-.seq-lines{display:flex;flex-direction:column;gap:28px;max-width:640px}
-.seq-live .seq-lines{display:grid}.seq-live .seq-line{grid-area:1/1}
+/* ---------- film: one continuous scroll film behind the opening chapters */
+.film{position:relative;background:#0A0A0B}
+.film-cv,.film-scrim,.film-dim,.film-bar,.film-cue{display:none}
+.fl{position:relative;padding:150px 0 90px;background:linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,.9) 38%,rgba(10,10,11,.45) 100%),var(--still) center/cover no-repeat;border-bottom:1px solid var(--line2)}
+.fl-in{position:relative;display:flex;flex-direction:column;gap:26px}
+.fl-hero .fl-in{gap:44px}
+.fl-h{max-width:640px}
+.fl-meta{display:none;align-items:center;gap:16px}
+.fl-rail{display:block;flex:0 0 120px}
+.fl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-width:500px;border-top:1px solid var(--line3)}
+.fl-list li{display:flex;flex-direction:column;gap:8px;padding:20px 0;border-bottom:1px solid var(--line2)}
+.fl-list b{font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(21px,2.2vw,32px);letter-spacing:-.028em;line-height:1.08}
+.fl-list span{font-size:16px;line-height:1.7;color:var(--mut)}
+.fl-list .tlink{align-self:flex-start;margin-top:6px}
+.fl-lines{display:flex;flex-direction:column;gap:28px;max-width:640px}
+.fl-ticks{display:none;gap:2px}
+.fl-tick{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-bottom:1px solid rgba(255,255,255,.22);transition:border-color .4s}
+.fl-tick span{font-family:var(--mono);font-size:11px;color:var(--dim);transition:color .4s}
+.fl-tick:hover span,.fl-tick.on span{color:#F2F2F4}.fl-tick.on{border-color:#F2F2F4}
+.fl-tick:focus-visible{outline:1px solid #F2F2F4;outline-offset:2px}
+.fl-mid .fl-in{align-items:center;text-align:center;gap:40px;padding:0 var(--gut)}
+.pin-words{margin:0;padding:.08em 0;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--wide);font-stretch:125%;font-weight:600;font-size:clamp(32px,7.2vw,118px);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.pin-words span{display:block;padding:0 .04em}
+/* live: the stage locks to the screen and the chapters become layers over the picture */
+.film-live .film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.film-live .film-cv{display:block;position:absolute;inset:0;width:100%;height:100%}
+.film-live .film-scrim{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,11,.92) 0%,rgba(10,10,11,.74) 26%,rgba(10,10,11,.3) 52%,rgba(10,10,11,0) 72%),linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,0) 18%,rgba(10,10,11,0) 80%,rgba(10,10,11,.7) 100%)}
+.film-live .film-dim{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(10,10,11,.62) 0%,rgba(10,10,11,.9) 100%)}
+.film-live .fl{position:absolute;inset:0;padding:0;background:none;border:0;display:flex;align-items:center;visibility:hidden;pointer-events:none}
+.film-live .fl.on{visibility:visible;pointer-events:auto}
+.film-live .fl>.fl-in{width:100%}
+.film-live .fl-hero{align-items:flex-end;padding-bottom:9vh}
+.film-live .fl-mid{justify-content:center}
+.film-live .fl-meta{display:flex}
+.film-live .fl-ticks{display:flex}
+.film-live .fl-list{display:grid;border:0;max-width:520px}.film-live .fl-list li{grid-area:1/1;border:0;padding:0}
+.film-live .fl-lines{display:grid}.film-live .fl-lines .seq-line{grid-area:1/1}
+.film-live .pin-words{display:grid;justify-items:center;overflow:hidden}.film-live .pin-words span{grid-area:1/1}
+.film-live .film-bar{display:block;position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.08)}
+.film-bar span{display:block;height:100%;background:#F2F2F4;transform:scaleX(0);transform-origin:left center}
+.film-live .film-cue{display:block;position:absolute;right:var(--gut);bottom:9vh;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);writing-mode:vertical-rl}
+@media (max-width:860px){
+.fl{padding:120px 0 64px;background:linear-gradient(180deg,rgba(10,10,11,.7) 0%,rgba(10,10,11,.92) 100%),var(--still) center/cover no-repeat}
+.film-live .film-scrim{background:linear-gradient(180deg,rgba(10,10,11,.62) 0%,rgba(10,10,11,0) 15%,rgba(10,10,11,0) 36%,rgba(10,10,11,.72) 58%,rgba(10,10,11,.96) 82%,#0A0A0B 100%)}
+.film-live .fl{align-items:flex-end;padding-bottom:9vh}
+.film-live .fl-mid{align-items:center;padding-bottom:0}
+.film-live .fl-hero{padding-bottom:7vh}
+.fl-hero .fl-in{gap:22px}
+.film-live .fl-hero .hero-lede,.film-live .fl-hero .hero-tag,.film-live .fl-hero .btn-ghost{display:none}
+.film-live .fl-in{gap:18px}
+.film-live .fl-list{min-height:168px}
+.film-live .fl-walk{min-height:150px}
+.fl-tick{flex:1;width:auto}
+.film-live .film-cue{display:none}
+}
 .seq-line{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(30px,4.4vw,64px);line-height:1.04;letter-spacing:-.035em;color:#F2F2F4}
-@media (max-width:760px){.seq-shade{background:linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,.2) 18%,rgba(10,10,11,.55) 55%,#0A0A0B 100%)}.seq-copy{align-items:flex-end;padding-bottom:18vh}}
-
-.leak{height:auto;min-height:100vh}
-.leak .seq{left:auto;width:62%}
-.leak .seq-shade{background:linear-gradient(90deg,#0A0A0B 0%,#0A0A0B 38%,rgba(10,10,11,.6) 47%,rgba(10,10,11,.12) 62%,rgba(10,10,11,.12) 100%),linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 14%,rgba(10,10,11,0) 86%,#0A0A0B 100%)}
-.leak-copy{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-top:120px;padding-bottom:120px}
-.leak-h{max-width:640px}.leak-lede{max-width:460px}
-.leak-meta{display:none;align-items:center;gap:16px;margin-top:12px}
-.seq-live .leak-meta{display:flex}.seq-live .leak-rail{display:block}
-.leak-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;max-width:480px;border-top:1px solid var(--line3)}
-.leak-list li{display:flex;flex-direction:column;gap:8px;padding:20px 0;border-bottom:1px solid var(--line2)}
-.leak-list b{font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(20px,1.9vw,27px);letter-spacing:-.025em}
-.leak-list span{font-size:16px;line-height:1.7;color:var(--mut)}
-.seq-live .leak-list{display:grid;border:0}.seq-live .leak-list li{grid-area:1/1;border:0;padding:0}
-.leak.seq-live{height:100vh}.leak.seq-live .leak-copy{min-height:0;height:100%;padding-top:80px;padding-bottom:40px}
-@media (max-width:760px){.leak .seq{left:0;width:100%}.leak .seq-shade{background:linear-gradient(180deg,#0A0A0B 0%,#0A0A0B 54%,rgba(10,10,11,.25) 68%,rgba(10,10,11,.1) 100%)}.leak .seq{top:auto;height:45%}.leak.seq-live .leak-copy{justify-content:flex-start;padding-top:96px;gap:16px}.leak-lede{display:none}}
-
-/* solutions: the floor walk, one area at a time */
-.xp{margin-top:72px}
-.xp-stage{position:relative;width:100%;margin:0 auto;max-width:1320px}
-.xp-img.seq{position:relative;inset:auto;width:100%;aspect-ratio:16/9;max-height:74vh;overflow:hidden}
-.xp-img::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,0) 7%,rgba(10,10,11,0) 93%,#0A0A0B 100%),linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 10%,rgba(10,10,11,0) 52%,rgba(10,10,11,.88) 88%,#0A0A0B 100%)}
-.xp-label,.xp-rail{z-index:2}
-.xp-label{position:absolute;left:4%;bottom:9%;display:flex;flex-direction:column;gap:10px;max-width:400px}
-.xp-label b{font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;line-height:1.05}
-.xp-label small{font-size:16px;line-height:1.6;color:var(--mut)}
-.xp-label .tlink{align-self:flex-start;margin-top:6px}
-.xp-rail{position:absolute;right:4%;bottom:9%;display:flex;gap:4px}
-.xp-dot{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-bottom:1px solid rgba(255,255,255,.22);transition:border-color .4s}
-.xp-dot span{font-family:var(--mono);font-size:11px;color:var(--dim);transition:color .4s}
-.xp-dot:hover span,.xp-dot.on span{color:#F2F2F4}.xp-dot.on{border-color:#F2F2F4}
-.xp-dot:focus-visible{outline:1px solid #F2F2F4;outline-offset:2px}
-.xp-hint{margin-top:22px;text-align:center}
-@media (max-width:860px){.xp-img.seq{margin:0 calc(var(--gut) * -1);width:calc(100% + var(--gut) * 2);aspect-ratio:4/3;max-height:none}.xp-img::after{background:linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 12%,rgba(10,10,11,0) 80%,#0A0A0B 100%)}.xp-label{position:relative;left:auto;bottom:auto;margin-top:16px;min-height:150px;max-width:none}.xp-rail{position:relative;right:auto;bottom:auto;margin-top:8px;justify-content:space-between}.xp-dot{flex:1}}
 
 /* solutions: editorial rows */
 .caps{display:flex;flex-direction:column;border-top:1px solid var(--line3);margin-top:88px}
@@ -137,14 +138,6 @@
 .sol-note{margin:32px 0 0;font-size:14px;line-height:1.7;color:var(--dim);max-width:64ch}
 @media (max-width:700px){.cap{padding:32px 0;gap:12px}.cap-n{flex-basis:100%}.cap-arr{display:none}.prob-left{position:static}}
 
-/* hook pin */
-.pin{background:var(--bg);padding:200px var(--gut);position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.pin .seq{opacity:.5;pointer-events:none}
-.pin .sh1{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(10,10,11,.5) 0%,rgba(10,10,11,.92) 100%)}
-.pin .sh2{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 22%,rgba(10,10,11,0) 78%,#0A0A0B 100%)}
-.pin-in{position:relative;z-index:1;max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:44px;text-align:center}
-.pin-words{overflow:hidden;padding:.08em 0;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--wide);font-stretch:125%;font-weight:600;font-size:clamp(32px,7.2vw,118px);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
-.pin-words span{display:block;padding:0 .04em}
 
 /* examples */
 .ex-wrap{overflow:hidden}
@@ -359,20 +352,16 @@
 </div>
 
 <main id="main">
-<!-- HERO -->
-<section id="top" class="hero">
-<div class="hero-film" data-hero-film aria-hidden="true"><video poster="/assets/hero-arrival-poster.jpg" autoplay muted playsinline preload="auto" disablepictureinpicture><source src="/assets/hero-arrival-m.mp4" media="(max-width:760px)" type="video/mp4"><source src="/assets/hero-arrival.mp4" type="video/mp4"></video></div>
-<div data-a="glint" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -40%; width: 26%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0) 100%); transform: skewX(-18deg); pointer-events: none; opacity: 0; z-index: 2;"></div>
-<div data-a="bezel" aria-hidden="true" style="position: absolute; right: -220px; top: 60px; width: 860px; height: 860px; opacity: 0.34; pointer-events: none;">
-<svg viewBox="0 0 600 600" width="100%" height="100%">
-<g stroke="#C8CBD0" fill="none">
-<circle cx="300" cy="300" r="292" stroke-width="1"></circle>
-<g><line x1="300.0" y1="14.0" x2="300.0" y2="38.0" stroke-width="1.6"></line><line x1="315.0" y1="14.4" x2="314.6" y2="21.4" stroke-width="0.7"></line><line x1="329.9" y1="15.6" x2="329.2" y2="22.5" stroke-width="0.7"></line><line x1="344.7" y1="17.5" x2="343.6" y2="24.4" stroke-width="0.7"></line><line x1="359.5" y1="20.2" x2="358.0" y2="27.1" stroke-width="0.7"></line><line x1="374.0" y1="23.7" x2="370.9" y2="35.3" stroke-width="0.7"></line><line x1="388.4" y1="28.0" x2="386.2" y2="34.7" stroke-width="0.7"></line><line x1="402.5" y1="33.0" x2="400.0" y2="39.5" stroke-width="0.7"></line><line x1="416.3" y1="38.7" x2="413.5" y2="45.1" stroke-width="0.7"></line><line x1="429.8" y1="45.2" x2="426.7" y2="51.4" stroke-width="0.7"></line><line x1="443.0" y1="52.3" x2="431.0" y2="73.1" stroke-width="1.6"></line><line x1="455.8" y1="60.1" x2="452.0" y2="66.0" stroke-width="0.7"></line><line x1="468.1" y1="68.6" x2="464.0" y2="74.3" stroke-width="0.7"></line><line x1="480.0" y1="77.7" x2="475.6" y2="83.2" stroke-width="0.7"></line><line x1="491.4" y1="87.5" x2="486.7" y2="92.7" stroke-width="0.7"></line><line x1="502.2" y1="97.8" x2="493.7" y2="106.3" stroke-width="0.7"></line><line x1="512.5" y1="108.6" x2="507.3" y2="113.3" stroke-width="0.7"></line><line x1="522.3" y1="120.0" x2="516.8" y2="124.4" stroke-width="0.7"></line><line x1="531.4" y1="131.9" x2="525.7" y2="136.0" stroke-width="0.7"></line><line x1="539.9" y1="144.2" x2="534.0" y2="148.0" stroke-width="0.7"></line><line x1="547.7" y1="157.0" x2="526.9" y2="169.0" stroke-width="1.6"></line><line x1="554.8" y1="170.2" x2="548.6" y2="173.3" stroke-width="0.7"></line><line x1="561.3" y1="183.7" x2="554.9" y2="186.5" stroke-width="0.7"></line><line x1="567.0" y1="197.5" x2="560.5" y2="200.0" stroke-width="0.7"></line><line x1="572.0" y1="211.6" x2="565.3" y2="213.8" stroke-width="0.7"></line><line x1="576.3" y1="226.0" x2="564.7" y2="229.1" stroke-width="0.7"></line><line x1="579.8" y1="240.5" x2="572.9" y2="242.0" stroke-width="0.7"></line><line x1="582.5" y1="255.3" x2="575.6" y2="256.4" stroke-width="0.7"></line><line x1="584.4" y1="270.1" x2="577.5" y2="270.8" stroke-width="0.7"></line><line x1="585.6" y1="285.0" x2="578.6" y2="285.4" stroke-width="0.7"></line><line x1="586.0" y1="300.0" x2="562.0" y2="300.0" stroke-width="1.6"></line><line x1="585.6" y1="315.0" x2="578.6" y2="314.6" stroke-width="0.7"></line><line x1="584.4" y1="329.9" x2="577.5" y2="329.2" stroke-width="0.7"></line><line x1="582.5" y1="344.7" x2="575.6" y2="343.6" stroke-width="0.7"></line><line x1="579.8" y1="359.5" x2="572.9" y2="358.0" stroke-width="0.7"></line><line x1="576.3" y1="374.0" x2="564.7" y2="370.9" stroke-width="0.7"></line><line x1="572.0" y1="388.4" x2="565.3" y2="386.2" stroke-width="0.7"></line><line x1="567.0" y1="402.5" x2="560.5" y2="400.0" stroke-width="0.7"></line><line x1="561.3" y1="416.3" x2="554.9" y2="413.5" stroke-width="0.7"></line><line x1="554.8" y1="429.8" x2="548.6" y2="426.7" stroke-width="0.7"></line><line x1="547.7" y1="443.0" x2="526.9" y2="431.0" stroke-width="1.6"></line><line x1="539.9" y1="455.8" x2="534.0" y2="452.0" stroke-width="0.7"></line><line x1="531.4" y1="468.1" x2="525.7" y2="464.0" stroke-width="0.7"></line><line x1="522.3" y1="480.0" x2="516.8" y2="475.6" stroke-width="0.7"></line><line x1="512.5" y1="491.4" x2="507.3" y2="486.7" stroke-width="0.7"></line><line x1="502.2" y1="502.2" x2="493.7" y2="493.7" stroke-width="0.7"></line><line x1="491.4" y1="512.5" x2="486.7" y2="507.3" stroke-width="0.7"></line><line x1="480.0" y1="522.3" x2="475.6" y2="516.8" stroke-width="0.7"></line><line x1="468.1" y1="531.4" x2="464.0" y2="525.7" stroke-width="0.7"></line><line x1="455.8" y1="539.9" x2="452.0" y2="534.0" stroke-width="0.7"></line><line x1="443.0" y1="547.7" x2="431.0" y2="526.9" stroke-width="1.6"></line><line x1="429.8" y1="554.8" x2="426.7" y2="548.6" stroke-width="0.7"></line><line x1="416.3" y1="561.3" x2="413.5" y2="554.9" stroke-width="0.7"></line><line x1="402.5" y1="567.0" x2="400.0" y2="560.5" stroke-width="0.7"></line><line x1="388.4" y1="572.0" x2="386.2" y2="565.3" stroke-width="0.7"></line><line x1="374.0" y1="576.3" x2="370.9" y2="564.7" stroke-width="0.7"></line><line x1="359.5" y1="579.8" x2="358.0" y2="572.9" stroke-width="0.7"></line><line x1="344.7" y1="582.5" x2="343.6" y2="575.6" stroke-width="0.7"></line><line x1="329.9" y1="584.4" x2="329.2" y2="577.5" stroke-width="0.7"></line><line x1="315.0" y1="585.6" x2="314.6" y2="578.6" stroke-width="0.7"></line><line x1="300.0" y1="586.0" x2="300.0" y2="562.0" stroke-width="1.6"></line><line x1="285.0" y1="585.6" x2="285.4" y2="578.6" stroke-width="0.7"></line><line x1="270.1" y1="584.4" x2="270.8" y2="577.5" stroke-width="0.7"></line><line x1="255.3" y1="582.5" x2="256.4" y2="575.6" stroke-width="0.7"></line><line x1="240.5" y1="579.8" x2="242.0" y2="572.9" stroke-width="0.7"></line><line x1="226.0" y1="576.3" x2="229.1" y2="564.7" stroke-width="0.7"></line><line x1="211.6" y1="572.0" x2="213.8" y2="565.3" stroke-width="0.7"></line><line x1="197.5" y1="567.0" x2="200.0" y2="560.5" stroke-width="0.7"></line><line x1="183.7" y1="561.3" x2="186.5" y2="554.9" stroke-width="0.7"></line><line x1="170.2" y1="554.8" x2="173.3" y2="548.6" stroke-width="0.7"></line><line x1="157.0" y1="547.7" x2="169.0" y2="526.9" stroke-width="1.6"></line><line x1="144.2" y1="539.9" x2="148.0" y2="534.0" stroke-width="0.7"></line><line x1="131.9" y1="531.4" x2="136.0" y2="525.7" stroke-width="0.7"></line><line x1="120.0" y1="522.3" x2="124.4" y2="516.8" stroke-width="0.7"></line><line x1="108.6" y1="512.5" x2="113.3" y2="507.3" stroke-width="0.7"></line><line x1="97.8" y1="502.2" x2="106.3" y2="493.7" stroke-width="0.7"></line><line x1="87.5" y1="491.4" x2="92.7" y2="486.7" stroke-width="0.7"></line><line x1="77.7" y1="480.0" x2="83.2" y2="475.6" stroke-width="0.7"></line><line x1="68.6" y1="468.1" x2="74.3" y2="464.0" stroke-width="0.7"></line><line x1="60.1" y1="455.8" x2="66.0" y2="452.0" stroke-width="0.7"></line><line x1="52.3" y1="443.0" x2="73.1" y2="431.0" stroke-width="1.6"></line><line x1="45.2" y1="429.8" x2="51.4" y2="426.7" stroke-width="0.7"></line><line x1="38.7" y1="416.3" x2="45.1" y2="413.5" stroke-width="0.7"></line><line x1="33.0" y1="402.5" x2="39.5" y2="400.0" stroke-width="0.7"></line><line x1="28.0" y1="388.4" x2="34.7" y2="386.2" stroke-width="0.7"></line><line x1="23.7" y1="374.0" x2="35.3" y2="370.9" stroke-width="0.7"></line><line x1="20.2" y1="359.5" x2="27.1" y2="358.0" stroke-width="0.7"></line><line x1="17.5" y1="344.7" x2="24.4" y2="343.6" stroke-width="0.7"></line><line x1="15.6" y1="329.9" x2="22.5" y2="329.2" stroke-width="0.7"></line><line x1="14.4" y1="315.0" x2="21.4" y2="314.6" stroke-width="0.7"></line><line x1="14.0" y1="300.0" x2="38.0" y2="300.0" stroke-width="1.6"></line><line x1="14.4" y1="285.0" x2="21.4" y2="285.4" stroke-width="0.7"></line><line x1="15.6" y1="270.1" x2="22.5" y2="270.8" stroke-width="0.7"></line><line x1="17.5" y1="255.3" x2="24.4" y2="256.4" stroke-width="0.7"></line><line x1="20.2" y1="240.5" x2="27.1" y2="242.0" stroke-width="0.7"></line><line x1="23.7" y1="226.0" x2="35.3" y2="229.1" stroke-width="0.7"></line><line x1="28.0" y1="211.6" x2="34.7" y2="213.8" stroke-width="0.7"></line><line x1="33.0" y1="197.5" x2="39.5" y2="200.0" stroke-width="0.7"></line><line x1="38.7" y1="183.7" x2="45.1" y2="186.5" stroke-width="0.7"></line><line x1="45.2" y1="170.2" x2="51.4" y2="173.3" stroke-width="0.7"></line><line x1="52.3" y1="157.0" x2="73.1" y2="169.0" stroke-width="1.6"></line><line x1="60.1" y1="144.2" x2="66.0" y2="148.0" stroke-width="0.7"></line><line x1="68.6" y1="131.9" x2="74.3" y2="136.0" stroke-width="0.7"></line><line x1="77.7" y1="120.0" x2="83.2" y2="124.4" stroke-width="0.7"></line><line x1="87.5" y1="108.6" x2="92.7" y2="113.3" stroke-width="0.7"></line><line x1="97.8" y1="97.8" x2="106.3" y2="106.3" stroke-width="0.7"></line><line x1="108.6" y1="87.5" x2="113.3" y2="92.7" stroke-width="0.7"></line><line x1="120.0" y1="77.7" x2="124.4" y2="83.2" stroke-width="0.7"></line><line x1="131.9" y1="68.6" x2="136.0" y2="74.3" stroke-width="0.7"></line><line x1="144.2" y1="60.1" x2="148.0" y2="66.0" stroke-width="0.7"></line><line x1="157.0" y1="52.3" x2="169.0" y2="73.1" stroke-width="1.6"></line><line x1="170.2" y1="45.2" x2="173.3" y2="51.4" stroke-width="0.7"></line><line x1="183.7" y1="38.7" x2="186.5" y2="45.1" stroke-width="0.7"></line><line x1="197.5" y1="33.0" x2="200.0" y2="39.5" stroke-width="0.7"></line><line x1="211.6" y1="28.0" x2="213.8" y2="34.7" stroke-width="0.7"></line><line x1="226.0" y1="23.7" x2="229.1" y2="35.3" stroke-width="0.7"></line><line x1="240.5" y1="20.2" x2="242.0" y2="27.1" stroke-width="0.7"></line><line x1="255.3" y1="17.5" x2="256.4" y2="24.4" stroke-width="0.7"></line><line x1="270.1" y1="15.6" x2="270.8" y2="22.5" stroke-width="0.7"></line><line x1="285.0" y1="14.4" x2="285.4" y2="21.4" stroke-width="0.7"></line></g>
-<circle cx="300" cy="300" r="236" stroke-width="0.5" opacity="0.6"></circle>
-</g>
-</svg>
-</div>
-<div class="wrap hero-in">
+<!-- FILM: one continuous scroll film, from the 6:45am office to the factory floor. One picture stays on screen;
+     the copy changes over it. Without script or motion, each chapter is a plain block over a still. -->
+<section id="top" class="film" data-film>
+<div class="film-stage" data-film-stage>
+<canvas class="film-cv" data-film-canvas aria-hidden="true"></canvas>
+<div class="film-scrim" aria-hidden="true"></div>
+<div class="film-dim" data-film-dim aria-hidden="true"></div>
+
+<div class="fl fl-hero on" data-fl style="--still:url(/assets/seq/arrival/d/0060.webp)">
+<div class="wrap fl-in">
 <div class="hero-eyebrow" data-hero-fade><span></span>Business systems. Automation. AI.</div>
 <h1 class="hero-h1" data-h1><span class="w"><span class="chrome">Your</span></span> <span class="w"><span class="chrome">business</span></span> <span class="w"><span class="chrome">is</span></span> <span class="w"><span class="chrome">leaking</span></span> <span class="w"><span class="chrome">money.</span></span> <span class="w"><span class="chrome">We'll</span></span> <span class="w"><span class="chrome">find</span></span> <span class="w"><span class="chrome">where.</span></span> <span class="w"><span class="chrome">Then</span></span> <span class="w"><span class="chrome">we'll</span></span> <span class="w"><span class="chrome serif">fix</span></span> <span class="w"><span class="chrome serif">it.</span></span></h1>
 <div class="hero-row">
@@ -385,45 +374,60 @@
 <span class="hero-tag">Practical solutions. Built around your business. Measured by results.</span>
 </div>
 </div>
-<div class="hero-foot">
-<div class="hero-rule" data-hero-rule></div>
-<div class="hero-index" data-hero-index>
-<a href="#solutions" class="lnk"><span>01</span><b>Recover lost sales</b></a>
-<a href="#solutions" class="lnk"><span>02</span><b>Cut repetitive admin</b></a>
-<a href="#solutions" class="lnk"><span>03</span><b>Connect your systems</b></a>
-<a href="#solutions" class="lnk"><span>04</span><b>Build custom software</b></a>
 </div>
+<span class="film-cue mono" data-film-cue aria-hidden="true">Scroll</span>
 </div>
-</div>
-</section>
 
-<!-- PROBLEM: at the desk, re-keying paperwork, as the four problems step through -->
-<section id="problem" class="seq-sec leak" data-leak aria-label="The problem">
-<div class="seq" data-seq="/assets/seq/desk" data-frames="80" data-ext="webp" data-focus-x="0.86" aria-hidden="true"><canvas data-seq-canvas></canvas></div>
-<div class="seq-shade" aria-hidden="true"></div>
-<div class="wrap leak-copy">
+<div class="fl fl-side" data-fl id="problem" style="--still:url(/assets/seq/desk/d/0040.webp)">
+<div class="wrap fl-in">
 <span class="eyebrow">The problem</span>
-<h2 class="h2 leak-h">Your business might not need more people. It might need better <span class="serif">systems.</span></h2>
-<p class="lede leak-lede">As businesses grow, so does the work behind the scenes. We find where that work can be simplified or automated.</p>
-<div class="leak-meta"><span class="mono" data-leak-n>01 / 04</span><span class="asm-rail leak-rail"><span data-leak-fill></span></span></div>
-<ol class="leak-list" data-leak-list>
+<h2 class="h2 fl-h">Your business might not need more people. It might need better <span class="serif">systems.</span></h2>
+<div class="fl-meta"><span class="mono" data-prob-n>01 / 04</span><span class="asm-rail fl-rail"><span data-prob-fill></span></span></div>
+<ol class="fl-list" data-prob-list>
 <li><b>Missed sales opportunities</b><span>Enquiries that wait too long for a reply, quotes nobody follows up and customers who quietly stop buying.</span></li>
 <li><b>Repetitive administration</b><span>Copying details between systems, chasing paperwork and keying in orders and invoices by hand.</span></li>
 <li><b>Disconnected systems</b><span>Accounting, CRM, ecommerce and inventory that don't talk to each other, so your team becomes the integration.</span></li>
 <li><b>Limited management visibility</b><span>Rebuilding the same reports every week, and finding problems only after they've cost money.</span></li>
 </ol>
 </div>
-</section>
-<!-- DOORS: out of the office and onto the floor -->
-<section id="floor" class="seq-sec" data-dive aria-label="Step out of the paperwork. See the whole operation, end to end. We'll find where. Then we'll fix it.">
-<div class="seq" data-seq="/assets/seq/doors" data-frames="80" data-ext="webp" aria-hidden="true"><canvas data-seq-canvas></canvas></div>
-<div class="seq-shade" aria-hidden="true"></div>
-<div class="wrap seq-copy">
-<div class="seq-lines" data-seq-lines aria-hidden="true">
+</div>
+
+<div class="fl fl-side" data-fl style="--still:url(/assets/seq/doors/d/0050.webp)">
+<div class="wrap fl-in">
+<div class="fl-lines" data-door-lines>
 <p class="seq-line">Step out of the <span class="serif">paperwork.</span></p>
 <p class="seq-line">See the whole operation, end to end.</p>
 <p class="seq-line">We'll find where. Then we'll <span class="serif">fix it.</span></p>
 </div>
+</div>
+</div>
+
+<div class="fl fl-side" data-fl id="floor" style="--still:url(/assets/seq/walk/d/0030.webp)">
+<div class="wrap fl-in">
+<span class="eyebrow">What we can do for your business</span>
+<div class="fl-meta"><span class="mono" data-walk-n>01 / 07</span><span class="asm-rail fl-rail"><span data-walk-fill></span></span></div>
+<ol class="fl-list fl-walk" data-walk-list>
+<li><b>Sales recovery</b><span>Recover opportunities already in your pipeline.</span><a class="tlink" href="/audit?service=sales-recovery" data-track="cta_click" data-track-label="film_sales-recovery">Include in my free audit →</a></li>
+<li><b>AI reception &amp; customer care</b><span>Respond faster and capture more enquiries.</span><a class="tlink" href="/audit?service=ai-reception" data-track="cta_click" data-track-label="film_ai-reception">Include in my free audit →</a></li>
+<li><b>Administration automation</b><span>Reduce repetitive manual work.</span><a class="tlink" href="/audit?service=admin-automation" data-track="cta_click" data-track-label="film_admin-automation">Include in my free audit →</a></li>
+<li><b>Connected business systems</b><span>Reduce double handling.</span><a class="tlink" href="/audit?service=connected-systems" data-track="cta_click" data-track-label="film_connected-systems">Include in my free audit →</a></li>
+<li><b>AI employees</b><span>Increase team capacity.</span><a class="tlink" href="/audit?service=ai-employees" data-track="cta_click" data-track-label="film_ai-employees">Include in my free audit →</a></li>
+<li><b>Management intelligence</b><span>Give owners better visibility.</span><a class="tlink" href="/audit?service=management-intelligence" data-track="cta_click" data-track-label="film_management-intelligence">Include in my free audit →</a></li>
+<li><b>Custom software</b><span>Software built around how your business actually works.</span><a class="tlink" href="/audit?service=custom-software" data-track="cta_click" data-track-label="film_custom-software">Include in my free audit →</a></li>
+</ol>
+<div class="fl-ticks" role="group" aria-label="Jump to an area"><button type="button" class="fl-tick" data-walk-tick aria-label="Sales recovery"><span>01</span></button><button type="button" class="fl-tick" data-walk-tick aria-label="AI reception and customer care"><span>02</span></button><button type="button" class="fl-tick" data-walk-tick aria-label="Administration automation"><span>03</span></button><button type="button" class="fl-tick" data-walk-tick aria-label="Connected business systems"><span>04</span></button><button type="button" class="fl-tick" data-walk-tick aria-label="AI employees"><span>05</span></button><button type="button" class="fl-tick" data-walk-tick aria-label="Management intelligence"><span>06</span></button><button type="button" class="fl-tick" data-walk-tick aria-label="Custom software"><span>07</span></button></div>
+</div>
+</div>
+
+<div class="fl fl-mid" data-fl style="--still:url(/assets/seq/calm/d/0030.webp)">
+<div class="fl-in">
+<span class="eyebrow">A better question to ask first</span>
+<p class="pin-words" data-calm-words><span class="chrome">Before you hire</span> <span class="chrome">another employee,</span> <span class="chrome">talk to us.</span></p>
+<a href="/audit" class="btn btn-ghost" data-track="cta_click" data-track-label="hook_audit">Start with the free audit <span class="arr" aria-hidden="true">→</span></a>
+</div>
+</div>
+
+<div class="film-bar" aria-hidden="true"><span data-film-fill></span></div>
 </div>
 </section>
 <section class="marq" aria-label="Industries we work with: automotive, trades, manufacturing, distribution, wholesale, retail and professional services">
@@ -437,24 +441,8 @@
 <section id="solutions" class="sec bt" style="padding-top:168px">
 <div class="wrap">
 <div class="sec-head" data-reveal>
-<div><span class="eyebrow">Solutions</span><h2 class="h2">What can we do for your business?</h2></div>
+<div><span class="eyebrow">Solutions</span><h2 class="h2">The seven areas, in detail.</h2></div>
 <p class="lede">Seven areas where we implement, from a single workflow to custom software. Every engagement starts with discovery, so what we build depends on your processes, your systems and what they can connect to.</p>
-</div>
-<div class="xp" data-xp>
-<div class="xp-stage" data-xp-stage>
-<div class="xp-img seq" data-seq="/assets/seq/walk" data-frames="80" data-ext="webp" aria-hidden="true"><canvas data-seq-canvas></canvas></div>
-<div class="xp-label" aria-live="polite"><span class="mono" data-xp-n>01 / 07</span><b data-xp-t>Sales recovery</b><small data-xp-o>Recover opportunities already in your pipeline.</small><a class="tlink" data-xp-a href="/audit?service=sales-recovery" data-track="cta_click" data-track-label="xp_part">Include in my free audit →</a></div>
-<div class="xp-rail" role="group" aria-label="Choose an area">
-<button type="button" class="xp-dot" data-xp-dot data-id="sales-recovery" data-n="01" data-t="Sales recovery" data-o="Recover opportunities already in your pipeline." aria-label="Sales recovery"><span>01</span></button>
-<button type="button" class="xp-dot" data-xp-dot data-id="ai-reception" data-n="02" data-t="AI reception &amp; customer care" data-o="Respond faster and capture more enquiries." aria-label="AI reception and customer care"><span>02</span></button>
-<button type="button" class="xp-dot" data-xp-dot data-id="admin-automation" data-n="03" data-t="Administration automation" data-o="Reduce repetitive manual work." aria-label="Administration automation"><span>03</span></button>
-<button type="button" class="xp-dot" data-xp-dot data-id="connected-systems" data-n="04" data-t="Connected business systems" data-o="Reduce double handling." aria-label="Connected business systems"><span>04</span></button>
-<button type="button" class="xp-dot" data-xp-dot data-id="ai-employees" data-n="05" data-t="AI employees" data-o="Increase team capacity." aria-label="AI employees"><span>05</span></button>
-<button type="button" class="xp-dot" data-xp-dot data-id="management-intelligence" data-n="06" data-t="Management intelligence" data-o="Give owners better visibility." aria-label="Management intelligence"><span>06</span></button>
-<button type="button" class="xp-dot" data-xp-dot data-id="custom-software" data-n="07" data-t="Custom software" data-o="Software built around how your business actually works." aria-label="Custom software"><span>07</span></button>
-</div>
-</div>
-<p class="xp-hint mono">Scroll to walk the floor, or select an area</p>
 </div>
 <div class="caps" data-wipe>
 <a href="/audit?service=sales-recovery" class="cap" data-track="cta_click" data-track-label="solution_sales-recovery" aria-label="Sales recovery: include this in my free audit">
@@ -501,17 +489,6 @@
 </a>
 </div>
 <p class="sol-note">These are capabilities we implement, not off-the-shelf features. What's possible for your business depends on discovery and on what your existing systems can connect to. Choose any row to include it in your free audit.</p>
-</div>
-</section>
-
-<!-- HOOK -->
-<section class="pin" data-pin aria-label="Before you hire another employee, talk to us.">
-<div class="seq" data-seq="/assets/seq/calm" data-frames="80" data-ext="webp" data-focus-x="0.6" aria-hidden="true" data-pin-seq><canvas data-seq-canvas></canvas></div>
-<div class="sh1" aria-hidden="true"></div><div class="sh2" aria-hidden="true"></div>
-<div class="pin-in">
-<span class="eyebrow">A better question to ask first</span>
-<div class="pin-words" data-pin-words aria-hidden="true"><span class="chrome">Before you hire</span><span class="chrome">another employee,</span><span class="chrome">talk to us.</span></div>
-<a href="/audit" class="btn btn-ghost" data-track="cta_click" data-track-label="hook_audit">Start with the free audit <span class="arr" aria-hidden="true">→</span></a>
 </div>
 </section>
 
@@ -802,7 +779,7 @@
 <script src="/assets/ScrollTrigger.min.js"></script>
 <script src="/assets/lenis.min.js"></script>
 <script src="/assets/roi.js"></script>
-<script src="/assets/sequence.js"></script>
+<script src="/assets/film.js"></script>
 <script src="/assets/SplitText.min.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/home.js"></script>

@@ -7,24 +7,6 @@ var start = motion && loader && !window.__asmVeiled && document.documentElement.
 window.__asmStart = start;
 if (loader && !start) loader.style.display = 'none';
 
-// ---------------------------------------------------------------- Hero film: she arrives at 6:45am
-// The video is in the page markup (autoplay muted playsinline), which iOS Safari honours far more reliably
-// than a script-created video. Its poster shows straight away; if the phone blocks autoplay (Low Power Mode),
-// the first tap starts it. It plays once and holds on its last frame. The drawn bezel steps aside while it shows.
-(function heroFilm() {
-  var hero = one('#top'), wrap = one('[data-hero-film]'); if (!hero || !wrap) return;
-  var v = wrap.querySelector('video');
-  if (A.reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
-  var conn = navigator.connection; if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) { v.removeAttribute('autoplay'); v.preload = 'none'; }
-  v.muted = true; v.defaultMuted = true; v.playbackRate = 0.85; v.addEventListener('play', function () { v.playbackRate = 0.85; });
-  wrap.classList.add('on'); hero.classList.add('has-film');
-  var done = false; v.addEventListener('ended', function () { done = true; });
-  var go = function () { if (done || !v.paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-  go();
-  ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, go, { once: true, passive: true }); });
-  if (motion) g.to(v, { yPercent: 6, scale: 1.05, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
-})();
-
 // ---------------------------------------------------------------- ROI calculator (works with or without motion)
 (function roi() {
   var box = one('[data-roi]'), R = window.AssemblyROI; if (!box || !R) return;
@@ -81,32 +63,31 @@ if (loader && !start) loader.style.display = 'none';
   render();
 })();
 
-// ---------------------------------------------------------------- Solutions: the walk along the floor, one area at a time
-var xp = one('[data-xp]'), xpGo = null, xpSeq = null, xpST = null;
-if (xp) {
-  var xpDots = arr('[data-xp-dot]', xp), xpCur = -1;
-  var lab = { n: one('[data-xp-n]', xp), t: one('[data-xp-t]', xp), o: one('[data-xp-o]', xp), a: one('[data-xp-a]', xp) };
-  if (window.AssemblySeq) xpSeq = window.AssemblySeq.create(one('[data-seq]', xp));
-  xpGo = function (i, instant) {
-    if (i === xpCur) return; xpCur = i; var d = xpDots[i];
-    xpDots.forEach(function (x, k) { x.classList.toggle('on', k === i); x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    lab.n.textContent = d.getAttribute('data-n') + ' / 07'; lab.t.innerHTML = d.getAttribute('data-t'); lab.o.textContent = d.getAttribute('data-o');
-    lab.a.href = '/audit?service=' + d.getAttribute('data-id');
-    if (instant || !motion) return;
-    g.fromTo([lab.t, lab.o], { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'expo.out', overwrite: true });
-    A.track('solution_part', { label: d.getAttribute('data-id') });
-  };
-  xpDots.forEach(function (d, i) {
-    on(d, 'click', function () {
-      if (xpST) { var y = xpST.start + (xpST.end - xpST.start) * (i + 0.5) / 7; if (A.lenis) A.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo(0, y); return; }
-      xpGo(i); if (xpSeq) xpSeq.setProgress((i + 0.5) / 7);
-    });
-  });
-  xpGo(0, true);
-}
-
-// without motion, each story chapter shows a single still from the middle of its film
-if (!motion) { if (window.AssemblySeq) arr('[data-seq]').forEach(function (el) { if (xp && xp.contains(el)) return; window.AssemblySeq.create(el).setProgress(0.5); }); return; }
+// ---------------------------------------------------------------- Film: one picture locked to the screen, the story scrubbed by scroll
+// Chapter lengths are in screens. The stage is CSS-sticky (smoother than a script pin on phones); one scroll
+// trigger maps the whole section to a single timeline, and the canvas dissolves each shot into the next.
+var filmEl = one('[data-film]'), film = null;
+var FW = [1.1, 2.8, 1.8, 3.9, 2.3], FS = [0], FT = 0;
+FW.forEach(function (x, i) { FT += x; FS[i + 1] = FT; });
+if (!motion || !filmEl || !window.AssemblyFilm) return;
+filmEl.classList.add('film-live');
+var fLayers = arr('[data-fl]', filmEl), vhNow = window.innerHeight, wNow = window.innerWidth;
+var setH = function () { filmEl.style.height = Math.round((FT + 1) * vhNow) + 'px'; };
+setH();
+on(window, 'resize', function () { if (window.innerWidth === wNow) return; wNow = window.innerWidth; vhNow = window.innerHeight; setH(); ST.refresh(); });
+film = window.AssemblyFilm.create(one('[data-film-canvas]', filmEl), [
+  { base: '/assets/seq/arrival', frames: 80 }, { base: '/assets/seq/desk', frames: 80 }, { base: '/assets/seq/doors', frames: 80 },
+  { base: '/assets/seq/walk', frames: 80 }, { base: '/assets/seq/calm', frames: 80 }]);
+film.preload(1);
+var fState = { u: 0, intro: 0 }, BL = 0.16;
+var filmPaint = function () {
+  var u = Math.max(0, Math.min(FT, fState.u)), i = 0; while (i < 4 && u >= FS[i + 1]) i++;
+  // each shot runs to its last frame just before its dissolve begins
+  var t = Math.min(1, (u - FS[i]) / (FW[i] - (i < 4 ? BL : 0)));
+  if (i === 0) t = fState.intro + (1 - fState.intro) * t;         // she is already walking in when the page opens
+  var toNext = FS[i + 1] - u, mix = i < 4 && toNext < BL ? 1 - toNext / BL : 0;
+  film.show(i, t, i + 1, mix);
+};
 
 // ---------------------------------------------------------------- Opening + hero
 if (start) {
@@ -120,18 +101,12 @@ if (start) {
     .to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, 1.5)
     .set(loader, { display: 'none' });
 }
-var bezel = one('[data-a="bezel"]'), glint = one('[data-a="glint"]');
 g.timeline({ delay: start, defaults: { ease: 'expo.out' } })
-  .from(bezel, { opacity: 0, scale: 0.92, duration: 2.6, ease: 'power3.out' }, 0)
   .from(one('[data-nav]'), { y: -20, opacity: 0, duration: 1.2 }, 0.1)
   .from(arr('[data-h1] .w > span'), { yPercent: 118, duration: 1.5, stagger: 0.055 }, 0.2)
   .from(arr('[data-hero-fade]'), { y: 24, opacity: 0, duration: 1.3, stagger: 0.12 }, 0.7)
-  .from(one('[data-hero-rule]'), { scaleX: 0, transformOrigin: 'left center', duration: 1.8, ease: 'expo.inOut' }, 0.8)
-  .from(arr('[data-hero-index] > *'), { y: 26, opacity: 0, duration: 1.2, stagger: 0.08 }, 1.1)
-  .fromTo(glint, { xPercent: 0, opacity: 1 }, { xPercent: 640, duration: 2.6, ease: 'power2.inOut' }, 1.0)
-  .set(glint, { opacity: 0 });
-var bz = bezel && bezel.querySelector('svg');
-if (bz) g.to(bz, { rotation: 360, duration: 200, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+  .from(one('[data-film-cue]'), { opacity: 0, duration: 1.2 }, 1.6);
+g.to(fState, { intro: 0.32, duration: 3.4, delay: start + 0.2, ease: 'power1.out', onUpdate: filmPaint });
 var mq = one('[data-marquee]');
 if (mq) {
   // the industry strip drifts, and picks up speed with the visitor's scroll
@@ -141,58 +116,56 @@ if (mq) {
     g.to(mqT, { timeScale: boost, duration: 0.25, overwrite: true, onComplete: function () { g.to(mqT, { timeScale: 1, duration: 1.4, ease: 'power2.out', overwrite: true }); } });
   } });
 }
-g.to(one('[data-h1]'), { yPercent: -22, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.6 } });
-if (bezel) g.to(bezel, { yPercent: 22, rotation: 90, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.8 } });
 
-// ---------------------------------------------------------------- Doors: scrolling walks her out of the office onto the floor
-(function dive() {
-  var sec = one('[data-dive]'); if (!sec || !window.AssemblySeq) return;
-  var seq = window.AssemblySeq.create(one('[data-seq]', sec));
-  var lines = arr('.seq-line', sec); sec.classList.add('seq-live');
-  g.set(lines.slice(1), { opacity: 0, y: 40 });
-  var tl = g.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=' + (mobile ? 1800 : 2600), pin: true, pinSpacing: true, anticipatePin: 1, scrub: 0.5,
-    onUpdate: function (st) { seq.setProgress(st.progress); } } });
-  tl.to({}, { duration: 1 }, 0)
-    .fromTo(lines[0], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.08 }, 0.02)
-    .to(lines[0], { opacity: 0, y: -40, duration: 0.07 }, 0.3).to(lines[1], { opacity: 1, y: 0, duration: 0.08 }, 0.36)
-    .to(lines[1], { opacity: 0, y: -40, duration: 0.07 }, 0.62).to(lines[2], { opacity: 1, y: 0, duration: 0.08 }, 0.68);
-})();
-
-// ---------------------------------------------------------------- Problem: at the desk, the four problems step through
-(function leak() {
-  var sec = one('[data-leak]'); if (!sec || !window.AssemblySeq) return;
-  var seq = window.AssemblySeq.create(one('[data-seq]', sec));
-  var items = arr('[data-leak-list] li', sec), num = one('[data-leak-n]', sec), fill = one('[data-leak-fill]', sec), cur = 0;
-  sec.classList.add('seq-live');
-  g.set(items.slice(1), { opacity: 0, y: 30 });
-  var tl = g.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=' + (mobile ? 1800 : 2400), pin: true, pinSpacing: true, anticipatePin: 1, scrub: 0.5,
-    onUpdate: function (st) {
-      seq.setProgress(st.progress); if (fill) fill.style.transform = 'scaleX(' + st.progress.toFixed(3) + ')';
-      var i = Math.min(3, Math.floor(st.progress * 4)); if (i !== cur && num) { cur = i; num.textContent = '0' + (i + 1) + ' / 04'; }
-    } } });
-  tl.to({}, { duration: 1 }, 0);
-  items.forEach(function (el, i) { if (!i) return; var c = i / 4; tl.to(items[i - 1], { opacity: 0, y: -30, duration: 0.05 }, c - 0.05).to(el, { opacity: 1, y: 0, duration: 0.06 }, c); });
-})();
-
-// ---------------------------------------------------------------- Solutions: scrolling walks the floor
-if (xp && xpGo) {
-  xpST = ST.create({ trigger: one('[data-xp-stage]'), start: mobile ? 'top 12%' : 'center center', end: '+=' + (mobile ? 2100 : 3000), pin: xp, pinSpacing: true, anticipatePin: 1,
-    onUpdate: function (st) { if (xpSeq) xpSeq.setProgress(st.progress); xpGo(Math.max(0, Math.min(6, Math.floor(st.progress * 7)))); } });
-}
-
-// ---------------------------------------------------------------- Hook: the calm at the end of the line, then one line at a time
-(function hook() {
-  var pin = one('[data-pin]'), box = one('[data-pin-words]'); if (!pin || !box) return;
-  var words = g.utils.toArray(box.children), film = one('[data-pin-seq]', pin), inner = one('.pin-in', pin);
-  var seq = film && window.AssemblySeq ? window.AssemblySeq.create(film) : null;
-  g.set(box, { display: 'grid', justifyItems: 'center' }); g.set(words, { gridArea: '1 / 1', force3D: true }); g.set(words.slice(1), { yPercent: 100, opacity: 0 });
-  var mt = g.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=2500', pin: true, pinSpacing: true, scrub: 0.8, onUpdate: function (st) { if (seq) seq.setProgress(st.progress); } } });
-  // the film plays clear first, then dims as the words arrive
-  if (film) mt.fromTo(film, { opacity: 1 }, { opacity: 0.38, duration: 0.8, ease: 'power1.inOut' }, 1.0);
-  mt.fromTo(one('.sh1', pin), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power1.inOut' }, 1.0)
-    .fromTo(inner, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 1.1);
-  words.forEach(function (w, i) { if (i === words.length - 1) return; mt.to(w, { yPercent: -100, opacity: 0, duration: 1, ease: 'power2.inOut' }, 2.2 + i * 1.4).to(words[i + 1], { yPercent: 0, opacity: 1, duration: 1, ease: 'power2.inOut' }, '<'); });
-  mt.to({}, { duration: 0.6 });
+// ---------------------------------------------------------------- Film timeline (positions are in screens)
+(function filmTimeline() {
+  var L = fLayers, hero = L[0], prob = L[1], doors = L[2], walk = L[3], calm = L[4];
+  var pItems = arr('[data-prob-list] li', prob), pN = one('[data-prob-n]', prob), pFill = one('[data-prob-fill]', prob);
+  var dLines = arr('.seq-line', doors);
+  var wItems = arr('[data-walk-list] li', walk), wN = one('[data-walk-n]', walk), wFill = one('[data-walk-fill]', walk), ticks = arr('[data-walk-tick]', walk);
+  var words = arr('[data-calm-words] span', calm), dim = one('[data-film-dim]', filmEl), bar = one('[data-film-fill]', filmEl);
+  var inner = function (el) { return el.querySelector('.fl-in'); };
+  // where each chapter's copy lives on the timeline
+  var P0 = FS[1] + 0.12, P1 = FS[2] - 0.2, D0 = FS[2] + 0.12, D1 = FS[3] - 0.18, W0 = FS[3] + 0.12, W1 = FS[4] - 0.2, C0 = FS[4] + 0.85;
+  var pStep = (P1 - P0) / 4, dStep = (D1 - D0) / 3, wStep = (W1 - W0) / 7, pi = -1, wi = -1;
+  var windows = [[-1, FS[1] - 0.1], [P0 - 0.1, P1 + 0.12], [D0 - 0.1, D1 + 0.12], [W0 - 0.1, W1 + 0.12], [C0 - 0.1, FT + 2]];
+  g.set([inner(prob), inner(doors), inner(walk), inner(calm)], { opacity: 0 });
+  g.set(pItems.slice(1).concat(dLines.slice(1), wItems.slice(1)), { opacity: 0, y: 26 });
+  g.set(words.slice(1), { yPercent: 100, opacity: 0 });
+  var sync = function () {
+    var u = fState.u; filmPaint();
+    L.forEach(function (el, i) { el.classList.toggle('on', u >= windows[i][0] && u <= windows[i][1]); });
+    if (bar) bar.style.transform = 'scaleX(' + Math.min(1, u / FT).toFixed(4) + ')';
+    var a = Math.max(0, Math.min(3, Math.floor((u - P0) / pStep)));
+    if (a !== pi) { pi = a; pN.textContent = '0' + (a + 1) + ' / 04'; }
+    if (pFill) pFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (u - P0) / (P1 - P0))).toFixed(3) + ')';
+    var b = Math.max(0, Math.min(6, Math.floor((u - W0) / wStep)));
+    if (b !== wi) { wi = b; wN.textContent = '0' + (b + 1) + ' / 07'; ticks.forEach(function (t, k) { t.classList.toggle('on', k === b); }); }
+    if (wFill) wFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (u - W0) / (W1 - W0))).toFixed(3) + ')';
+  };
+  var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: sync, scrollTrigger: { trigger: filmEl, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
+  tl.to(fState, { u: FT, duration: FT }, 0).to({}, { duration: 1 }, FT);          // the last screen scrolls away with the film held
+  // hero copy leaves as she reaches the desk
+  tl.to(inner(hero), { opacity: 0, y: -50, duration: 0.3 }, 0.32);
+  // the problem: four steps at the desk
+  tl.to(inner(prob), { opacity: 1, duration: 0.16 }, P0 - 0.08);
+  pItems.forEach(function (el, i) { if (!i) return; var c = P0 + i * pStep; tl.to(pItems[i - 1], { opacity: 0, y: -26, duration: 0.07 }, c - 0.07).to(el, { opacity: 1, y: 0, duration: 0.08 }, c); });
+  tl.to(inner(prob), { opacity: 0, duration: 0.12 }, P1);
+  // the doors: three lines
+  tl.to(inner(doors), { opacity: 1, duration: 0.14 }, D0 - 0.06);
+  dLines.forEach(function (el, i) { if (!i) return; var c = D0 + i * dStep; tl.to(dLines[i - 1], { opacity: 0, y: -26, duration: 0.07 }, c - 0.07).to(el, { opacity: 1, y: 0, duration: 0.08 }, c); });
+  tl.to(inner(doors), { opacity: 0, duration: 0.12 }, D1);
+  // the floor: seven areas as she walks
+  tl.to(inner(walk), { opacity: 1, duration: 0.14 }, W0 - 0.06);
+  wItems.forEach(function (el, i) { if (!i) return; var c = W0 + i * wStep; tl.to(wItems[i - 1], { opacity: 0, y: -26, duration: 0.06 }, c - 0.06).to(el, { opacity: 1, y: 0, duration: 0.07 }, c); });
+  tl.to(inner(walk), { opacity: 0, duration: 0.12 }, W1);
+  // the calm: the film plays clear, then dims as the words arrive
+  tl.to(dim, { opacity: 1, duration: 0.3 }, C0 - 0.1).to(inner(calm), { opacity: 1, duration: 0.2 }, C0);
+  var cStep = (FT - C0 + 0.35) / 3;
+  words.forEach(function (wd, i) { if (!i) return; var c = C0 + i * cStep; tl.to(words[i - 1], { yPercent: -100, opacity: 0, duration: 0.14, ease: 'power2.inOut' }, c).to(wd, { yPercent: 0, opacity: 1, duration: 0.14, ease: 'power2.inOut' }, c); });
+  var jump = function (u) { var st = tl.scrollTrigger, y = st.start + (st.end - st.start) * (u / (FT + 1)); if (A.lenis) A.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo(0, y); };
+  ticks.forEach(function (t, k) { on(t, 'click', function () { jump(W0 + (k + 0.5) * wStep); A.track('solution_part', { label: 'area_' + (k + 1) }); }); });
+  sync();
 })();
 
 // ---------------------------------------------------------------- Examples: horizontal track on wide screens
