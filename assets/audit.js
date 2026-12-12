@@ -33,7 +33,7 @@ Assembly.page(function (A) {
     try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
     if (!cv || !ok) return;
     var s = document.createElement('script'); s.src = '/assets/assembly-a.js'; s.async = true;
-    s.onload = function () { try { a3 = window.AssemblyA.init(cv); a3.setProgress(0.02); document.body.classList.add('au-gl'); setTimeout(function () { if (a3) a3.setProgress(STAGE[cur - 1]); }, 400); } catch (e) { a3 = null; } };
+    s.onload = function () { try { a3 = window.AssemblyA.init(cv, { ghost: true }); a3.setProgress(0.02); document.body.classList.add('au-gl'); setTimeout(function () { if (a3) a3.setProgress(STAGE[cur - 1]); }, 400); } catch (e) { a3 = null; } };
     document.head.appendChild(s);
   })();
 

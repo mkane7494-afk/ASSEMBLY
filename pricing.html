@@ -2,6 +2,9 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('asm_veil')&&!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('veiled');window.__asmVeiled=1;setTimeout(function(){document.documentElement.classList.remove('veiled')},2500)}sessionStorage.removeItem('asm_veil')}catch(e){}</script>
+<style>html.veiled::after{content:"";position:fixed;inset:0;z-index:300;background:#070708}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing | Business Automation &amp; AI | Assembly Business Systems</title>
 <meta name="description" content="Clear starting points for business automation and AI: a free efficiency audit, automation roadmaps, individual automations, AI employees, packages and managed support. Scope confirmed before work begins.">
@@ -20,9 +23,9 @@
 <!-- pricing:jsonld:start -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","name":"Assembly Business Systems automation services","itemListElement":[{"@type":"Offer","name":"Free Business Efficiency Audit","description":"Initial assessment and identification of opportunities.","priceCurrency":"AUD","url":"https://assemblysystems.com.au/pricing#audit","price":"0"},{"@type":"Offer","name":"Automation Roadmap","description":"Detailed discovery, a prioritised workflow plan and an implementation proposal.","priceCurrency":"AUD","url":"https://assemblysystems.com.au/pricing#roadmap","priceSpecification":{"@type":"PriceSpecification","minPrice":"499","priceCurrency":"AUD"}},{"@type":"Offer","name":"Individual Automation","description":"One defined workflow, configured, tested and handed over.","priceCurrency":"AUD","url":"https://assemblysystems.com.au/pricing#individual","priceSpecification":{"@type":"PriceSpecification","minPrice":"499","priceCurrency":"AUD"}},{"@type":"Offer","name":"AI Employee","description":"One role-specific assistant with agreed knowledge, permissions and escalation rules.","priceCurrency":"AUD","url":"https://assemblysystems.com.au/pricing#ai-employee","priceSpecification":{"@type":"PriceSpecification","minPrice":"999","priceCurrency":"AUD"}},{"@type":"Offer","name":"Business Automation Package","description":"Multiple agreed workflows and integrations, delivered as one project.","priceCurrency":"AUD","url":"https://assemblysystems.com.au/pricing#package","priceSpecification":{"@type":"PriceSpecification","minPrice":"2999","priceCurrency":"AUD"}},{"@type":"Offer","name":"Custom Software","description":"Web and cloud applications, internal tools and integrations, scoped and quoted after discovery.","priceCurrency":"AUD","url":"https://assemblysystems.com.au/pricing#custom-software"},{"@type":"Offer","name":"Managed Automation","description":"Monitoring, maintenance and agreed ongoing support.","priceCurrency":"AUD","url":"https://assemblysystems.com.au/pricing#managed","priceSpecification":{"@type":"PriceSpecification","minPrice":"199","priceCurrency":"AUD"}}]}</script>
 <!-- pricing:jsonld:end -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700&amp;family=Inter+Tight:wght@400;500&amp;family=Fraunces:ital,opsz,wght@1,9..144,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .serif{font-family:'Fraunces',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;padding-right:.05em}
@@ -177,6 +180,7 @@
 <script src="/assets/gsap.min.js"></script>
 <script src="/assets/ScrollTrigger.min.js"></script>
 <script src="/assets/lenis.min.js"></script>
+<script src="/assets/SplitText.min.js"></script>
 <script src="/assets/site.js"></script>
 <script>
 Assembly.page(function (A) {
@@ -186,5 +190,6 @@ Assembly.page(function (A) {
     .from(A.arr('[data-fade]'), { y: 22, opacity: 0, duration: 1.2, stagger: 0.1 }, 0.5);
 });
 </script>
+<script src="/assets/veil.js" defer></script>
 </body>
 </html>

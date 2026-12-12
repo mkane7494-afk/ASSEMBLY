@@ -2,6 +2,9 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('asm_veil')&&!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('veiled');window.__asmVeiled=1;setTimeout(function(){document.documentElement.classList.remove('veiled')},2500)}sessionStorage.removeItem('asm_veil')}catch(e){}</script>
+<style>html.veiled::after{content:"";position:fixed;inset:0;z-index:300;background:#070708}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Business Efficiency Audit | Assembly Business Systems</title>
 <meta name="description" content="Tell us how your business runs. We'll review your responses and identify where automation could make the biggest difference. Free, no obligation.">
@@ -17,9 +20,9 @@
 <meta property="og:image" content="https://assemblysystems.com.au/og.jpg">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700&amp;family=Inter+Tight:wght@400;500&amp;family=Fraunces:ital,opsz,wght@1,9..144,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .serif{font-family:'Fraunces',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;padding-right:.05em}
@@ -33,10 +36,11 @@ body{background:radial-gradient(ellipse 50% 40% at 20% 0%,rgba(232,235,240,.06) 
 .au-next{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
 .au-next li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line2);font-size:15px;line-height:1.6;color:#D2D2D8}
 .au-next li span{font-family:var(--mono);font-size:11px;color:var(--dim);padding-top:3px}
+.au-safe-m{display:none}
 .au-safe{margin:0;padding:16px 18px;border-left:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.025);font-size:14px;line-height:1.65;color:var(--mut)}
 .card{border:1px solid var(--line2);background:#0C0C0E;padding:48px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:40px}
-.steps li{list-style:none;display:flex;flex-direction:column;gap:10px;font-family:var(--wide);font-stretch:125%;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);transition:color .5s}
+.steps li{list-style:none;display:flex;flex-direction:column;gap:10px;font-family:var(--wide);font-stretch:125%;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);transition:color .5s}
 .steps li i{display:block;height:2px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
 .steps li i::after{content:"";position:absolute;inset:0;background:var(--tx);transform:scaleX(0);transform-origin:left center;transition:transform .7s var(--ease)}
 .steps li.done,.steps li.cur{color:var(--tx)}
@@ -87,7 +91,7 @@ legend{padding:0;margin:0;font-family:var(--wide);font-stretch:125%;font-weight:
 .spin{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(10,10,11,.25);border-top-color:#0A0A0B;animation:sp .8s linear infinite;display:none}
 .busy .spin{display:inline-block}.busy .arr{display:none}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media (max-width:980px){.au{grid-template-columns:1fr;padding-top:120px;gap:40px}.au-side{position:static}.au-stage{display:none!important}.au-hide-m{display:none}}
+@media (max-width:980px){.au{grid-template-columns:1fr;padding-top:120px;gap:40px}.au-side{position:static}.au-stage{display:none!important}.au-hide-m{display:none}.au-safe-m{display:block}}
 @media (max-width:600px){.card{padding:28px 20px}.grid2{grid-template-columns:1fr}.steps{margin-bottom:30px}.steps li{font-size:0;gap:0}.steps li i{height:3px}.roi-box dl{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -123,7 +127,7 @@ legend{padding:0;margin:0;font-family:var(--wide);font-stretch:125%;font-weight:
 <li><span>02</span>We identify where automation could make the biggest difference.</li>
 <li><span>03</span>We get in touch to talk through what we found.</li>
 </ol>
-<p class="au-safe">Please don't include passwords, API keys or confidential customer records. We'll never ask for them here.</p>
+<p class="au-safe au-hide-m">Please don't include passwords, API keys or confidential customer records. We'll never ask for them here.</p>
 </aside>
 
 <section class="card" aria-labelledby="audit-title">
@@ -217,6 +221,7 @@ legend{padding:0;margin:0;font-family:var(--wide);font-stretch:125%;font-weight:
 <div class="actions"><a href="/" class="btn btn-ghost">Back to the site</a><a href="/pricing" class="btn btn-ghost">See pricing</a></div>
 </div>
 </section>
+<p class="au-safe au-safe-m">Please don't include passwords, API keys or confidential customer records. We'll never ask for them here.</p>
 </main>
 
 <footer class="foot">
@@ -227,7 +232,9 @@ legend{padding:0;margin:0;font-family:var(--wide);font-stretch:125%;font-weight:
 </footer>
 <script src="/assets/gsap.min.js"></script>
 <script src="/assets/roi.js"></script>
+<script src="/assets/SplitText.min.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/audit.js"></script>
+<script src="/assets/veil.js" defer></script>
 </body>
 </html>

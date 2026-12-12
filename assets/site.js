@@ -112,10 +112,21 @@
       ['touchend', 'click'].forEach(function (ev) { on(d, ev, function () { vids.forEach(function (v) { var r = v.getBoundingClientRect(); if (v.paused && r.bottom > -200 && r.top < w.innerHeight + 200) tryPlay(v); }); }, { passive: true }); });
     }
 
-    // ---- Generic reveals
+    // ---- Reveals. Headings inside [data-reveal] rise in line by line behind a mask (GSAP SplitText);
+    //      everything else in the block eases up after them.
     if (A.motion && ST) {
+      var Split = w.SplitText; if (Split) g.registerPlugin(Split);
       A.arr('[data-reveal]').forEach(function (el) {
-        g.from(el, { y: 56, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+        var heads = el.matches('.h2') ? [el] : A.arr('.h2', el);
+        if (!Split || !heads.length) { g.from(el, { y: 56, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); return; }
+        heads.forEach(function (h) {
+          Split.create(h, { type: 'lines', mask: 'lines', linesClass: 'ln', autoSplit: true, onSplit: function (self) {
+            return g.from(self.lines, { yPercent: 112, duration: 1.35, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+          } });
+        });
+        var rest = A.arr('.eyebrow, .lede, p, .actions, .btn, .mono', el).filter(function (x) { return !heads.some(function (h) { return h.contains(x); }) && !x.parentElement.closest('.actions'); });
+        if (el.matches('.eyebrow, .lede, .actions')) rest.push(el);
+        if (rest.length) g.from(rest, { y: 26, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, delay: 0.25, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
       });
       A.arr('[data-stagger]').forEach(function (el) {
         g.from(el.children, { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
@@ -125,6 +136,30 @@
       });
       var wm = one('[data-wordmark]');
       if (wm) g.from(wm, { yPercent: 40, opacity: 0, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: wm, start: 'top 98%', once: true } });
+    }
+
+
+    // ---- Liquid chrome: the light on chrome type travels slowly with the scroll
+    if (A.motion) {
+      var sheenTick = false;
+      on(w, 'scroll', function () { if (sheenTick) return; sheenTick = true; w.requestAnimationFrame(function () { sheenTick = false; root.style.setProperty('--sheen', (w.scrollY * 0.12).toFixed(1) + 'px'); }); }, { passive: true });
+    }
+
+    // ---- Pointer polish (mouse and trackpad only): a thin ring that follows, grows over links; magnetic buttons
+    if (A.motion && A.fine) {
+      var ring = d.createElement('div'); ring.className = 'cursor'; ring.setAttribute('aria-hidden', 'true'); d.body.appendChild(ring);
+      var qx = g.quickTo(ring, 'x', { duration: 0.45, ease: 'power3.out' }), qy = g.quickTo(ring, 'y', { duration: 0.45, ease: 'power3.out' });
+      on(w, 'pointermove', function (e) { if (e.pointerType !== 'mouse') return; ring.classList.add('show'); qx(e.clientX); qy(e.clientY);
+        var t = e.target, field = t.closest && t.closest('input, textarea, select, [contenteditable]'), link = t.closest && t.closest('a, button, summary, label.opt, label.consent, [data-cursor]');
+        ring.classList.toggle('hide', !!field); ring.classList.toggle('link', !field && !!link);
+      }, { passive: true });
+      on(d, 'pointerleave', function () { ring.classList.remove('show'); });
+      on(d, 'pointerdown', function () { ring.classList.add('press'); });
+      on(d, 'pointerup', function () { ring.classList.remove('press'); });
+      A.arr('.btn').forEach(function (b) {
+        on(b, 'pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = b.getBoundingClientRect(); g.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.18, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.6, ease: 'power3.out' }); });
+        on(b, 'pointerleave', function () { g.to(b, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)' }); });
+      });
     }
 
     pages.forEach(run); pages = [];

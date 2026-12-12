@@ -3,7 +3,7 @@ Assembly.page(function (A) {
 var g = A.g, ST = A.ST, one = A.one, arr = A.arr, on = A.on, mobile = A.mobile, self = {};
 var motion = A.motion && !!ST;
 var loader = one('[data-a="loader"]');
-var start = motion && loader && document.documentElement.className.indexOf(' js') > -1 ? 2.1 : 0;
+var start = motion && loader && !window.__asmVeiled && document.documentElement.className.indexOf(' js') > -1 ? 2.1 : 0;
 window.__asmStart = start;
 if (loader && !start) loader.style.display = 'none';
 
@@ -17,8 +17,26 @@ if (loader && !start) loader.style.display = 'none';
   var barV = one('[data-bar="value"]', box), barC = one('[data-bar="cost"]', box), link = one('[data-roi-link]', box);
   var fill = function (r) { var p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty('--p', Math.max(0, Math.min(100, p)) + '%'); };
   var read = function () { var o = {}; Object.keys(nums).forEach(function (k) { o[k] = nums[k].value === '' ? R.LIMITS[k].def : nums[k].value; }); return R.calculate(o); };
+  // Odometer: each digit is a column of 0-9 that rolls to its value
+  var odo = function (el, text) {
+    var shape = text.replace(/\d/g, '0');
+    if (el._shape !== shape) {
+      el._shape = shape; el.textContent = '';
+      for (var c = 0; c < text.length; c++) {
+        var ch = text[c], span = document.createElement('span');
+        if (/\d/.test(ch)) { span.className = 'od'; var col = document.createElement('span'); col.className = 'od-c'; for (var n = 0; n < 10; n++) { var dgt = document.createElement('span'); dgt.textContent = n; col.appendChild(dgt); } span.appendChild(col); }
+        else { span.className = 'od-s'; span.textContent = ch; }
+        el.appendChild(span);
+      }
+      el.offsetHeight;
+    }
+    var cols = el.querySelectorAll('.od-c'), digits = text.replace(/\D/g, '');
+    for (var i = 0; i < cols.length; i++) cols[i].style.transform = 'translateY(' + (-Number(digits[i]) * 10) + '%)';
+    var sr = el.parentNode.querySelector('[data-out-sr]'); if (sr) sr.textContent = text;
+  };
   var put = function (key, val, fmt) {
     var o = outs[key]; if (!o) return;
+    if (key === 'annualValue' && motion) { shown[key] = val; odo(o, fmt(val)); return; }
     o.classList.toggle('neg', typeof val === 'number' && val < 0);
     if (!motion || typeof val !== 'number') { o.textContent = fmt(val); shown[key] = val; return; }
     var from = { v: shown[key] === undefined ? val : shown[key] }; shown[key] = val;
@@ -71,7 +89,15 @@ g.timeline({ delay: start, defaults: { ease: 'expo.out' } })
   .set(glint, { opacity: 0 });
 var bz = bezel && bezel.querySelector('svg');
 if (bz) g.to(bz, { rotation: 360, duration: 200, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
-var mq = one('[data-marquee]'); if (mq) g.to(mq, { xPercent: -50, duration: 70, ease: 'none', repeat: -1 });
+var mq = one('[data-marquee]');
+if (mq) {
+  // the industry strip drifts, and picks up speed with the visitor's scroll
+  var mqT = g.to(mq, { xPercent: -50, duration: 70, ease: 'none', repeat: -1 });
+  ST.create({ trigger: document.body, start: 'top top', end: 'bottom bottom', onUpdate: function (st) {
+    var boost = 1 + Math.min(7, Math.abs(st.getVelocity()) / 260);
+    g.to(mqT, { timeScale: boost, duration: 0.25, overwrite: true, onComplete: function () { g.to(mqT, { timeScale: 1, duration: 1.4, ease: 'power2.out', overwrite: true }); } });
+  } });
+}
 g.to(one('[data-h1]'), { yPercent: -22, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.6 } });
 if (bezel) g.to(bezel, { yPercent: 22, rotation: 90, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.8 } });
 

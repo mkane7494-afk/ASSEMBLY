@@ -2,6 +2,9 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('asm_veil')&&!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('veiled');window.__asmVeiled=1;setTimeout(function(){document.documentElement.classList.remove('veiled')},2500)}sessionStorage.removeItem('asm_veil')}catch(e){}</script>
+<style>html.veiled::after{content:"";position:fixed;inset:0;z-index:300;background:#070708}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leadership | Michael Kane, Managing Director | Assembly Business Systems Co</title>
 <meta name="description" content="Michael Kane is the Managing Director of Assembly Business Systems: 15 years across the automotive trade, manufacturing, sales and marketing, systems implementation and software development.">
@@ -19,14 +22,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
 (function(){var d=document.documentElement,r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r)d.className+=' js';setTimeout(function(){d.className=d.className.replace(' js','')},6000);})();
 </script>
 <style>[data-a="loader"]{display:none}.js [data-a="loader"]{display:flex}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Michael Kane", "jobTitle": "Managing Director", "image": "https://assemblysystems.com.au/assets/michael-kane.webp", "url": "https://assemblysystems.com.au/leadership", "worksFor": {"@type": "Organization", "name": "Assembly Business Systems Co Pty Ltd", "url": "https://assemblysystems.com.au/"}, "knowsAbout": ["Automotive trade", "Manufacturing", "Sales and marketing", "Systems implementation", "Software development"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700&amp;family=Inter+Tight:wght@400;500&amp;family=Fraunces:ital,opsz,wght@1,9..144,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <style>
 body{margin:0;background:#0A0A0B;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 *{box-sizing:border-box}
@@ -89,7 +92,7 @@ option{background:#141416;color:#F2F2F4}
 <header data-a="nav" style="position: fixed; top: 0; left: 0; right: 0; z-index: 60; border-bottom: 1px solid rgba(255,255,255,0);">
 <nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 0 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
 <a href="/" aria-label="Assembly Business Systems home" style="display: flex; align-items: center; color: #F2F2F4;"><img src="/assets/assembly-nav-white.svg" alt="" style="display: block; height: 28px; width: auto;"></a>
-<div class="nav-links" style="align-items: center; gap: 44px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;">
+<div class="nav-links" style="align-items: center; gap: 36px; white-space: nowrap; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;">
 <a href="/#solutions" class="lnk">Solutions</a>
 <a href="/#how" class="lnk">How it works</a>
 <a href="/pricing" class="lnk">Pricing</a>
@@ -235,5 +238,6 @@ option{background:#141416;color:#F2F2F4}
 <script src="/assets/ScrollTrigger.min.js"></script>
 <script src="/assets/lenis.min.js"></script>
 <script src="/assets/leadership.js"></script>
+<script src="/assets/veil.js" defer></script>
 </body>
 </html>
