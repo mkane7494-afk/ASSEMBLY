@@ -1,5 +1,5 @@
 /* Scroll-scrubbed image sequences (the technique behind Apple-style product films).
-   <div data-seq="/assets/seq/dive" data-frames="96" data-ext="webp"> ... <canvas data-seq-canvas></canvas> </div>
+   <div data-seq="/assets/seq/doors" data-frames="80" data-ext="webp"> ... <canvas data-seq-canvas></canvas> </div>
    Frames live at {base}/{d|m}/0001.webp: d = desktop (1280 wide), m = phones (720 wide).
    AssemblySeq.create(el) returns { setProgress(0..1), ready }. Frames load only when the section is near,
    the first frame first, then the rest; the nearest loaded frame is drawn so scrubbing never stalls. */

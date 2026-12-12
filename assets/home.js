@@ -7,21 +7,22 @@ var start = motion && loader && !window.__asmVeiled && document.documentElement.
 window.__asmStart = start;
 if (loader && !start) loader.style.display = 'none';
 
-// ---------------------------------------------------------------- Hero film
-// The video is in the page markup (autoplay muted loop playsinline), which iOS Safari honours far more reliably
+// ---------------------------------------------------------------- Hero film: she arrives at 6:45am
+// The video is in the page markup (autoplay muted playsinline), which iOS Safari honours far more reliably
 // than a script-created video. Its poster shows straight away; if the phone blocks autoplay (Low Power Mode),
-// the first tap starts it. The drawn bezel steps aside while the film is showing.
+// the first tap starts it. It plays once and holds on its last frame. The drawn bezel steps aside while it shows.
 (function heroFilm() {
   var hero = one('#top'), wrap = one('[data-hero-film]'); if (!hero || !wrap) return;
   var v = wrap.querySelector('video');
   if (A.reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
   var conn = navigator.connection; if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) { v.removeAttribute('autoplay'); v.preload = 'none'; }
-  v.muted = true; v.defaultMuted = true; v.playbackRate = 0.8; v.addEventListener('play', function () { v.playbackRate = 0.8; });
+  v.muted = true; v.defaultMuted = true; v.playbackRate = 0.85; v.addEventListener('play', function () { v.playbackRate = 0.85; });
   wrap.classList.add('on'); hero.classList.add('has-film');
-  var go = function () { if (!v.paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  var done = false; v.addEventListener('ended', function () { done = true; });
+  var go = function () { if (done || !v.paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
   go();
   ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, go, { once: true, passive: true }); });
-  if (motion) g.to(v, { yPercent: 8, scale: 1.06, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
+  if (motion) g.to(v, { yPercent: 6, scale: 1.05, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
 })();
 
 // ---------------------------------------------------------------- ROI calculator (works with or without motion)
@@ -80,33 +81,32 @@ if (loader && !start) loader.style.display = 'none';
   render();
 })();
 
-// ---------------------------------------------------------------- Exploded view: a spotlight on one part at a time
-var xp = one('[data-xp]'), xpGo = null;
+// ---------------------------------------------------------------- Solutions: the walk along the floor, one area at a time
+var xp = one('[data-xp]'), xpGo = null, xpSeq = null, xpST = null;
 if (xp) {
-  var stage = one('[data-xp-stage]', xp), dots = arr('[data-xp-dot]', xp), xpCur = -1;
+  var xpDots = arr('[data-xp-dot]', xp), xpCur = -1;
   var lab = { n: one('[data-xp-n]', xp), t: one('[data-xp-t]', xp), o: one('[data-xp-o]', xp), a: one('[data-xp-a]', xp) };
-  var spot = { x: 0, y: 0, r: 0 };
-  var setVars = function () { stage.style.setProperty('--sx', spot.x + '%'); stage.style.setProperty('--sy', spot.y + '%'); stage.style.setProperty('--sr', spot.r + '%'); };
-  var pct = function (d, k) { return parseFloat(d.style.getPropertyValue(k)); };
+  if (window.AssemblySeq) xpSeq = window.AssemblySeq.create(one('[data-seq]', xp));
   xpGo = function (i, instant) {
-    if (i === xpCur) return; xpCur = i; var d = dots[i];
-    dots.forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    if (i === xpCur) return; xpCur = i; var d = xpDots[i];
+    xpDots.forEach(function (x, k) { x.classList.toggle('on', k === i); x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     lab.n.textContent = d.getAttribute('data-n') + ' / 07'; lab.t.innerHTML = d.getAttribute('data-t'); lab.o.textContent = d.getAttribute('data-o');
     lab.a.href = '/audit?service=' + d.getAttribute('data-id');
-    var to = { x: pct(d, '--x'), y: pct(d, '--y'), r: pct(d, '--r') };
-    if (instant || !motion) { spot = to; setVars(); return; }
-    g.to(spot, { x: to.x, y: to.y, r: to.r, duration: 0.9, ease: 'power3.inOut', overwrite: true, onUpdate: setVars });
+    if (instant || !motion) return;
     g.fromTo([lab.t, lab.o], { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'expo.out', overwrite: true });
     A.track('solution_part', { label: d.getAttribute('data-id') });
   };
-  dots.forEach(function (d, i) {
-    on(d, 'click', function () { xpGo(i); });
-    if (A.fine) on(d, 'mouseenter', function () { xpGo(i); });
+  xpDots.forEach(function (d, i) {
+    on(d, 'click', function () {
+      if (xpST) { var y = xpST.start + (xpST.end - xpST.start) * (i + 0.5) / 7; if (A.lenis) A.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo(0, y); return; }
+      xpGo(i); if (xpSeq) xpSeq.setProgress((i + 0.5) / 7);
+    });
   });
   xpGo(0, true);
 }
 
-if (!motion) return;
+// without motion, each story chapter shows a single still from the middle of its film
+if (!motion) { if (window.AssemblySeq) arr('[data-seq]').forEach(function (el) { if (xp && xp.contains(el)) return; window.AssemblySeq.create(el).setProgress(0.5); }); return; }
 
 // ---------------------------------------------------------------- Opening + hero
 if (start) {
@@ -144,7 +144,7 @@ if (mq) {
 g.to(one('[data-h1]'), { yPercent: -22, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.6 } });
 if (bezel) g.to(bezel, { yPercent: 22, rotation: 90, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.8 } });
 
-// ---------------------------------------------------------------- Dive: scrolling pushes the camera through the bezel
+// ---------------------------------------------------------------- Doors: scrolling walks her out of the office onto the floor
 (function dive() {
   var sec = one('[data-dive]'); if (!sec || !window.AssemblySeq) return;
   var seq = window.AssemblySeq.create(one('[data-seq]', sec));
@@ -158,7 +158,7 @@ if (bezel) g.to(bezel, { yPercent: 22, rotation: 90, ease: 'none', scrollTrigger
     .to(lines[1], { opacity: 0, y: -40, duration: 0.07 }, 0.62).to(lines[2], { opacity: 1, y: 0, duration: 0.08 }, 0.68);
 })();
 
-// ---------------------------------------------------------------- Leak: chrome seeps from the seam as the four problems step through
+// ---------------------------------------------------------------- Problem: at the desk, the four problems step through
 (function leak() {
   var sec = one('[data-leak]'); if (!sec || !window.AssemblySeq) return;
   var seq = window.AssemblySeq.create(one('[data-seq]', sec));
@@ -174,20 +174,24 @@ if (bezel) g.to(bezel, { yPercent: 22, rotation: 90, ease: 'none', scrollTrigger
   items.forEach(function (el, i) { if (!i) return; var c = i / 4; tl.to(items[i - 1], { opacity: 0, y: -30, duration: 0.05 }, c - 0.05).to(el, { opacity: 1, y: 0, duration: 0.06 }, c); });
 })();
 
-// ---------------------------------------------------------------- Exploded view: scrolling walks the spotlight along the machine
+// ---------------------------------------------------------------- Solutions: scrolling walks the floor
 if (xp && xpGo) {
-  ST.create({ trigger: one('[data-xp-stage]'), start: mobile ? 'top 12%' : 'center center', end: '+=' + (mobile ? 1600 : 2400), pin: xp, pinSpacing: true, anticipatePin: 1,
-    onUpdate: function (st) { xpGo(Math.max(0, Math.min(6, Math.floor(st.progress * 7)))); } });
+  xpST = ST.create({ trigger: one('[data-xp-stage]'), start: mobile ? 'top 12%' : 'center center', end: '+=' + (mobile ? 2100 : 3000), pin: xp, pinSpacing: true, anticipatePin: 1,
+    onUpdate: function (st) { if (xpSeq) xpSeq.setProgress(st.progress); xpGo(Math.max(0, Math.min(6, Math.floor(st.progress * 7)))); } });
 }
 
-// ---------------------------------------------------------------- Hook: one line at a time over the laser footage
+// ---------------------------------------------------------------- Hook: the calm at the end of the line, then one line at a time
 (function hook() {
   var pin = one('[data-pin]'), box = one('[data-pin-words]'); if (!pin || !box) return;
-  var words = g.utils.toArray(box.children), vid = one('[data-pin-video]');
+  var words = g.utils.toArray(box.children), film = one('[data-pin-seq]', pin), inner = one('.pin-in', pin);
+  var seq = film && window.AssemblySeq ? window.AssemblySeq.create(film) : null;
   g.set(box, { display: 'grid', justifyItems: 'center' }); g.set(words, { gridArea: '1 / 1', force3D: true }); g.set(words.slice(1), { yPercent: 100, opacity: 0 });
-  var mt = g.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=1900', pin: true, pinSpacing: true, scrub: 0.8 } });
-  if (vid) mt.fromTo(vid, { scale: 1.18, opacity: 0.3 }, { scale: 1, opacity: 0.6, ease: 'none', duration: (words.length - 1) * 1.4 + 1.4 }, 0);
-  words.forEach(function (w, i) { if (i === words.length - 1) return; mt.to(w, { yPercent: -100, opacity: 0, duration: 1, ease: 'power2.inOut' }, i * 1.4 + 0.4).to(words[i + 1], { yPercent: 0, opacity: 1, duration: 1, ease: 'power2.inOut' }, '<'); });
+  var mt = g.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=2500', pin: true, pinSpacing: true, scrub: 0.8, onUpdate: function (st) { if (seq) seq.setProgress(st.progress); } } });
+  // the film plays clear first, then dims as the words arrive
+  if (film) mt.fromTo(film, { opacity: 1 }, { opacity: 0.38, duration: 0.8, ease: 'power1.inOut' }, 1.0);
+  mt.fromTo(one('.sh1', pin), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power1.inOut' }, 1.0)
+    .fromTo(inner, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 1.1);
+  words.forEach(function (w, i) { if (i === words.length - 1) return; mt.to(w, { yPercent: -100, opacity: 0, duration: 1, ease: 'power2.inOut' }, 2.2 + i * 1.4).to(words[i + 1], { yPercent: 0, opacity: 1, duration: 1, ease: 'power2.inOut' }, '<'); });
   mt.to({}, { duration: 0.6 });
 })();
 

@@ -24,7 +24,7 @@ Tokens live in `assets/site.css` (`:root`).
 ## Motion
 - GSAP + ScrollTrigger + Lenis; expo-out easing, 1.2 to 1.5s; nothing bounces except the magnetic button release
 - Headlines rise line by line behind a mask (SplitText); body follows 0.25s later
-- Signature pieces: bezel ring and glint in the hero, the 3D chrome A, the pinned statement over the laser film, the BuildTrack screen ring
+- Signature pieces: bezel ring and glint in the hero, the 3D chrome A, the office-to-factory-floor story film (arrival, desk, doors, floor walk, calm), the BuildTrack screen ring
 - Chrome sheen travels with scroll; static film grain at 5.5% opacity
 - Fine pointers only: thin ring cursor (difference blend) and magnetic buttons
 - Everything respects `prefers-reduced-motion`: motion off, content fully visible
