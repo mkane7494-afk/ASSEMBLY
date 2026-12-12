@@ -80,6 +80,32 @@ if (loader && !start) loader.style.display = 'none';
   render();
 })();
 
+// ---------------------------------------------------------------- Exploded view: a spotlight on one part at a time
+var xp = one('[data-xp]'), xpGo = null;
+if (xp) {
+  var stage = one('[data-xp-stage]', xp), dots = arr('[data-xp-dot]', xp), xpCur = -1;
+  var lab = { n: one('[data-xp-n]', xp), t: one('[data-xp-t]', xp), o: one('[data-xp-o]', xp), a: one('[data-xp-a]', xp) };
+  var spot = { x: 0, y: 0, r: 0 };
+  var setVars = function () { stage.style.setProperty('--sx', spot.x + '%'); stage.style.setProperty('--sy', spot.y + '%'); stage.style.setProperty('--sr', spot.r + '%'); };
+  var pct = function (d, k) { return parseFloat(d.style.getPropertyValue(k)); };
+  xpGo = function (i, instant) {
+    if (i === xpCur) return; xpCur = i; var d = dots[i];
+    dots.forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    lab.n.textContent = d.getAttribute('data-n') + ' / 07'; lab.t.innerHTML = d.getAttribute('data-t'); lab.o.textContent = d.getAttribute('data-o');
+    lab.a.href = '/audit?service=' + d.getAttribute('data-id');
+    var to = { x: pct(d, '--x'), y: pct(d, '--y'), r: pct(d, '--r') };
+    if (instant || !motion) { spot = to; setVars(); return; }
+    g.to(spot, { x: to.x, y: to.y, r: to.r, duration: 0.9, ease: 'power3.inOut', overwrite: true, onUpdate: setVars });
+    g.fromTo([lab.t, lab.o], { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'expo.out', overwrite: true });
+    A.track('solution_part', { label: d.getAttribute('data-id') });
+  };
+  dots.forEach(function (d, i) {
+    on(d, 'click', function () { xpGo(i); });
+    if (A.fine) on(d, 'mouseenter', function () { xpGo(i); });
+  });
+  xpGo(0, true);
+}
+
 if (!motion) return;
 
 // ---------------------------------------------------------------- Opening + hero
@@ -118,6 +144,46 @@ if (mq) {
 g.to(one('[data-h1]'), { yPercent: -22, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.6 } });
 if (bezel) g.to(bezel, { yPercent: 22, rotation: 90, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.8 } });
 
+// ---------------------------------------------------------------- Dive: scrolling pushes the camera through the bezel
+(function dive() {
+  var sec = one('[data-dive]'); if (!sec || !window.AssemblySeq) return;
+  var seq = window.AssemblySeq.create(one('[data-seq]', sec));
+  var lines = arr('.seq-line', sec); sec.classList.add('seq-live');
+  g.set(lines.slice(1), { opacity: 0, y: 40 });
+  var tl = g.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=' + (mobile ? 1800 : 2600), pin: true, pinSpacing: true, anticipatePin: 1, scrub: 0.5,
+    onUpdate: function (st) { seq.setProgress(st.progress); } } });
+  tl.to({}, { duration: 1 }, 0)
+    .fromTo(lines[0], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.08 }, 0.02)
+    .to(lines[0], { opacity: 0, y: -40, duration: 0.07 }, 0.3).to(lines[1], { opacity: 1, y: 0, duration: 0.08 }, 0.36)
+    .to(lines[1], { opacity: 0, y: -40, duration: 0.07 }, 0.62).to(lines[2], { opacity: 1, y: 0, duration: 0.08 }, 0.68);
+})();
+
+// ---------------------------------------------------------------- Exploded view: scrolling walks the spotlight along the machine
+if (xp && xpGo) {
+  ST.create({ trigger: one('[data-xp-stage]'), start: mobile ? 'top 12%' : 'center center', end: '+=' + (mobile ? 1600 : 2400), pin: xp, pinSpacing: true, anticipatePin: 1,
+    onUpdate: function (st) { xpGo(Math.max(0, Math.min(6, Math.floor(st.progress * 7)))); } });
+}
+
+// ---------------------------------------------------------------- Hook: one line at a time over the laser footage
+(function hook() {
+  var pin = one('[data-pin]'), box = one('[data-pin-words]'); if (!pin || !box) return;
+  var words = g.utils.toArray(box.children), vid = one('[data-pin-video]');
+  g.set(box, { display: 'grid', justifyItems: 'center' }); g.set(words, { gridArea: '1 / 1', force3D: true }); g.set(words.slice(1), { yPercent: 100, opacity: 0 });
+  var mt = g.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=1900', pin: true, pinSpacing: true, scrub: 0.8 } });
+  if (vid) mt.fromTo(vid, { scale: 1.18, opacity: 0.3 }, { scale: 1, opacity: 0.6, ease: 'none', duration: (words.length - 1) * 1.4 + 1.4 }, 0);
+  words.forEach(function (w, i) { if (i === words.length - 1) return; mt.to(w, { yPercent: -100, opacity: 0, duration: 1, ease: 'power2.inOut' }, i * 1.4 + 0.4).to(words[i + 1], { yPercent: 0, opacity: 1, duration: 1, ease: 'power2.inOut' }, '<'); });
+  mt.to({}, { duration: 0.6 });
+})();
+
+// ---------------------------------------------------------------- Examples: horizontal track on wide screens
+(function examples() {
+  var sec = one('[data-ex]'), track = one('[data-ex-track]'); if (!sec || !track) return;
+  if (window.innerWidth <= 860) { arr('.ex', track).forEach(function (c) { g.from(c, { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 90%', once: true } }); }); return; }
+  var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+  g.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: track.parentNode, start: 'center center', end: function () { return '+=' + dist(); }, pin: sec, pinSpacing: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true } });
+  g.from(arr('.ex', track), { y: 80, opacity: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: track, start: 'top 85%', once: true } });
+})();
+
 // ---- Assembled: the chrome A builds itself in 3D as the section scrolls
 var asm = one('[data-a="asm"]');
 if (asm) {
@@ -152,25 +218,6 @@ at.to(aSteps[i - 1], { opacity: 0, y: -34, duration: 0.05, ease: 'power2.in' }, 
 }
 
 
-// ---------------------------------------------------------------- Hook: one line at a time over the laser footage
-(function hook() {
-  var pin = one('[data-pin]'), box = one('[data-pin-words]'); if (!pin || !box) return;
-  var words = g.utils.toArray(box.children), vid = one('[data-pin-video]');
-  g.set(box, { display: 'grid', justifyItems: 'center' }); g.set(words, { gridArea: '1 / 1', force3D: true }); g.set(words.slice(1), { yPercent: 100, opacity: 0 });
-  var mt = g.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=1900', pin: true, pinSpacing: true, scrub: 0.8 } });
-  if (vid) mt.fromTo(vid, { scale: 1.18, opacity: 0.3 }, { scale: 1, opacity: 0.6, ease: 'none', duration: (words.length - 1) * 1.4 + 1.4 }, 0);
-  words.forEach(function (w, i) { if (i === words.length - 1) return; mt.to(w, { yPercent: -100, opacity: 0, duration: 1, ease: 'power2.inOut' }, i * 1.4 + 0.4).to(words[i + 1], { yPercent: 0, opacity: 1, duration: 1, ease: 'power2.inOut' }, '<'); });
-  mt.to({}, { duration: 0.6 });
-})();
-
-// ---------------------------------------------------------------- Examples: horizontal track on wide screens
-(function examples() {
-  var sec = one('[data-ex]'), track = one('[data-ex-track]'); if (!sec || !track) return;
-  if (window.innerWidth <= 860) { arr('.ex', track).forEach(function (c) { g.from(c, { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 90%', once: true } }); }); return; }
-  var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-  g.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: track.parentNode, start: 'center center', end: function () { return '+=' + dist(); }, pin: sec, pinSpacing: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true } });
-  g.from(arr('.ex', track), { y: 80, opacity: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: track, start: 'top 85%', once: true } });
-})();
 
 // ---------------------------------------------------------------- BuildTrack screen tilts up into place
 var mock = one('[data-a="mock3d"]');
@@ -205,5 +252,21 @@ arr('[data-a="sc-screen"]').forEach(function (el) {
 g.from(el, { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
 });
 }
+
+// ---------------------------------------------------------------- Daylight: the paper sheet rises into place
+var day = one('[data-day]');
+if (day) g.fromTo(day, { clipPath: 'inset(0% 5% 0% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: day, start: 'top bottom', end: 'top 25%', scrub: 0.6 } });
+
+// ---------------------------------------------------------------- Finale: the two faces of the A part like doors
+var fin = one('#start'), doors = one('[data-doors]');
+if (fin && doors) {
+  var dl = doors.querySelector('.door-l'), dr = doors.querySelector('.door-r');
+  g.timeline({ scrollTrigger: { trigger: fin, start: 'top top', end: '+=' + (mobile ? 700 : 1000), pin: true, pinSpacing: true, scrub: 0.7, anticipatePin: 1 } })
+    .to([dl.querySelector('img'), dr.querySelector('img')], { scale: 1.08, duration: 0.25, ease: 'power2.out' }, 0)
+    .to(dl, { xPercent: -101, duration: 1, ease: 'power3.inOut' }, 0.2)
+    .to(dr, { xPercent: 101, duration: 1, ease: 'power3.inOut' }, 0.2)
+    .from(arr('.fin-in > *'), { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out' }, 0.75);
+} else if (fin) fin.classList.add('no-doors');
+
 
 });

@@ -77,6 +77,36 @@
 .row p{grid-column:2;margin:0;font-size:16px;line-height:1.7;color:var(--mut);max-width:520px}
 .prob-left{display:flex;flex-direction:column;gap:28px;position:sticky;top:120px}
 
+/* scroll-scrubbed film chapters */
+.seq-sec{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#0A0A0B}
+.seq{position:absolute;inset:0}
+.seq canvas{display:block;width:100%;height:100%}
+.seq-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,11,.82) 0%,rgba(10,10,11,.45) 38%,rgba(10,10,11,0) 65%),linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 14%,rgba(10,10,11,0) 86%,#0A0A0B 100%)}
+.seq-copy{position:relative;z-index:2;height:100%;display:flex;align-items:center}
+.seq-lines{display:flex;flex-direction:column;gap:28px;max-width:640px}
+.seq-live .seq-lines{display:grid}.seq-live .seq-line{grid-area:1/1}
+.seq-line{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(30px,4.4vw,64px);line-height:1.04;letter-spacing:-.035em;color:#F2F2F4}
+@media (max-width:760px){.seq-shade{background:linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,.2) 18%,rgba(10,10,11,.55) 55%,#0A0A0B 100%)}.seq-copy{align-items:flex-end;padding-bottom:18vh}}
+
+/* exploded view: one part per solution */
+.xp{margin-top:72px}
+.xp-stage{position:relative;width:100%;margin:0 auto;max-width:1320px}
+.xp-img{position:relative;width:100%;aspect-ratio:1800/1005}
+.xp-img::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,0) 9%,rgba(10,10,11,0) 91%,#0A0A0B 100%),linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 12%,rgba(10,10,11,0) 88%,#0A0A0B 100%)}
+.xp-dot,.xp-label{z-index:2}
+.xp-stage picture,.xp-stage img{display:block;width:100%;height:100%}
+.xp-shade{position:absolute;inset:-1px;background:rgba(10,10,11,.8);pointer-events:none;-webkit-mask-image:radial-gradient(circle at var(--sx) var(--sy),transparent 0,transparent var(--sr),#000 calc(var(--sr) + 10%));mask-image:radial-gradient(circle at var(--sx) var(--sy),transparent 0,transparent var(--sr),#000 calc(var(--sr) + 10%))}
+.xp-dot{all:unset;position:absolute;left:var(--x);top:var(--y);width:calc(var(--r) * 1.6);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.xp-dot span{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(10,10,11,.6);transition:transform .5s cubic-bezier(.2,.7,.1,1),background-color .4s}
+.xp-dot:hover span,.xp-dot.on span{transform:scale(1.5);background:#F2F2F4}
+.xp-dot:focus-visible{outline:1px solid #F2F2F4;outline-offset:4px}
+.xp-label{position:absolute;left:0;bottom:4%;display:flex;flex-direction:column;gap:10px;max-width:360px}
+.xp-label b{font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;line-height:1.05}
+.xp-label small{font-size:16px;line-height:1.6;color:var(--mut)}
+.xp-label .tlink{align-self:flex-start;margin-top:6px}
+.xp-hint{margin-top:22px;text-align:center}
+@media (max-width:700px){.xp-img{margin:0 calc(var(--gut) * -1);width:calc(100% + var(--gut) * 2)}.xp-label{position:relative;bottom:auto;margin-top:20px;min-height:150px}.xp-dot span{width:7px;height:7px}}
+
 /* solutions: editorial rows */
 .caps{display:flex;flex-direction:column;border-top:1px solid var(--line3);margin-top:88px}
 .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 40px;padding:44px 24px;border-bottom:1px solid rgba(255,255,255,.1);text-decoration:none;color:var(--tx);transition:background-color .7s var(--ease)}
@@ -234,6 +264,30 @@
 [data-a="showcase"]{padding-bottom:40px!important}
 }
 
+/* daylight: pricing + questions on warm paper */
+.day{position:relative;background:#EFEDE8;color:#0C0C0D;--tx:#0C0C0D;--mut:#55544F;--dim:#6E6C66;--faint:#8F8C85;--line:rgba(12,12,13,.08);--line2:rgba(12,12,13,.12);--line3:rgba(12,12,13,.2)}
+.day ::selection{background:#0C0C0D;color:#EFEDE8}
+.day .chrome,.day .px-row.is-feat .px-price{background:none;-webkit-text-fill-color:currentColor;color:#0C0C0D}
+.day .eyebrow{color:#6E6C66}
+.day .px-row{color:#0C0C0D}.day .px-row:hover{background:#E6E3DC}
+.day .px-row:hover .px-arr{color:#0C0C0D}
+.day .tlink{color:#0C0C0D;border-color:rgba(12,12,13,.3)}.day .tlink:hover{border-color:#0C0C0D}
+.day .faq summary .pm::before,.day .faq summary .pm::after{background:#0C0C0D}
+.day a{color:#0C0C0D}
+.day .h2{font-weight:500}
+.day #faq{border-top:1px solid rgba(12,12,13,.1)}
+.day a:focus-visible,.day button:focus-visible,.day summary:focus-visible{outline-color:#0C0C0D}
+/* finale: the two faces of the A part like doors */
+.doors{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex}
+.door{position:relative;flex:1;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),linear-gradient(180deg,#1B1B1F 0%,#111114 50%,#0B0B0D 100%)}
+.door-l{box-shadow:inset -1px 0 0 rgba(255,255,255,.35)}
+.door-r{box-shadow:inset 1px 0 0 rgba(255,255,255,.35)}
+.door img{position:absolute;top:50%;width:min(30vw,260px);height:auto;transform:translateY(-50%)}
+.door-l img{right:0;transform:translate(50%,-50%);clip-path:inset(0 50% 0 0)}
+.door-r img{left:0;transform:translate(-50%,-50%);clip-path:inset(0 0 0 50%)}
+.no-doors .doors{display:none}
+@media (prefers-reduced-motion:reduce){.doors{display:none}}
+
 /* final CTA */
 .fin{position:relative;overflow:hidden;background:var(--panel);border-top:1px solid var(--line)}
 .fin video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
@@ -329,32 +383,18 @@
 </div>
 </section>
 
-<section class="marq" aria-label="Industries we work with: automotive, trades, manufacturing, distribution, wholesale, retail and professional services">
-<div class="marq-track" data-marquee aria-hidden="true">
-<div class="marq-set"><span>Built for</span><span>Automotive</span><i></i><span>Trades</span><i></i><span>Manufacturing</span><i></i><span>Distribution</span><i></i><span>Wholesale</span><i></i><span>Retail</span><i></i><span>Professional services</span><i></i></div>
-<div class="marq-set"><span>Built for</span><span>Automotive</span><i></i><span>Trades</span><i></i><span>Manufacturing</span><i></i><span>Distribution</span><i></i><span>Wholesale</span><i></i><span>Retail</span><i></i><span>Professional services</span><i></i></div>
-</div>
-</section>
-
-<!-- HOW IT WORKS: the chrome A assembles as the section scrolls -->
-<section id="how" data-a="asm" class="asm" aria-label="How it works">
-<div class="asm-glow" aria-hidden="true"></div>
-<div class="asm-stage" aria-hidden="true">
-<img class="asm-still" src="/assets/favicon.svg" alt="" width="360" height="360">
-<canvas data-a="asm-canvas" class="asm-canvas"></canvas>
-<div class="asm-floor"></div>
-</div>
-<div class="asm-copy">
-<div class="asm-meta"><span class="eyebrow">How it works</span><span class="asm-rail"><span data-a="asm-fill"></span></span><span class="mono asm-count" data-a="asm-count">01 / 04</span></div>
-<div data-a="asm-steps" class="asm-steps">
-<div class="asm-step"><span class="mono">Step 01</span><h2 class="asm-h">Discover.</h2><p>Complete the free efficiency audit and tell us how your business operates.</p></div>
-<div class="asm-step"><span class="mono">Step 02</span><h2 class="asm-h">Identify.</h2><p>We review your processes and prioritise opportunities by impact, cost and feasibility.</p></div>
-<div class="asm-step"><span class="mono">Step 03</span><h2 class="asm-h">Implement.</h2><p>We configure and test the agreed automations around your existing systems.</p></div>
-<div class="asm-step"><span class="mono">Step 04</span><h2 class="asm-h"><span class="chrome">Optimise.</span></h2><p>We monitor performance, resolve issues and refine workflows under an agreed support arrangement.</p><a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="how_audit">Find out what your business could automate <span class="arr" aria-hidden="true">→</span></a></div>
+<!-- DIVE: scroll pushes the camera through the bezel into the machine -->
+<section id="inside" class="seq-sec" data-dive aria-label="Every business runs on a mechanism. When one part slips, money leaks.">
+<div class="seq" data-seq="/assets/seq/dive" data-frames="97" data-ext="webp" aria-hidden="true"><canvas data-seq-canvas></canvas></div>
+<div class="seq-shade" aria-hidden="true"></div>
+<div class="wrap seq-copy">
+<div class="seq-lines" data-seq-lines aria-hidden="true">
+<p class="seq-line">Every business runs on a <span class="serif">mechanism.</span></p>
+<p class="seq-line">Enquiries. Quotes. Orders. Invoices. Reports.</p>
+<p class="seq-line">When one part slips, money <span class="serif">leaks.</span></p>
 </div>
 </div>
 </section>
-
 <!-- PROBLEM -->
 <section id="problem" class="sec wrap">
 <div class="split">
@@ -372,12 +412,36 @@
 </div>
 </section>
 
+<section class="marq" aria-label="Industries we work with: automotive, trades, manufacturing, distribution, wholesale, retail and professional services">
+<div class="marq-track" data-marquee aria-hidden="true">
+<div class="marq-set"><span>Built for</span><span>Automotive</span><i></i><span>Trades</span><i></i><span>Manufacturing</span><i></i><span>Distribution</span><i></i><span>Wholesale</span><i></i><span>Retail</span><i></i><span>Professional services</span><i></i></div>
+<div class="marq-set"><span>Built for</span><span>Automotive</span><i></i><span>Trades</span><i></i><span>Manufacturing</span><i></i><span>Distribution</span><i></i><span>Wholesale</span><i></i><span>Retail</span><i></i><span>Professional services</span><i></i></div>
+</div>
+</section>
+
 <!-- SOLUTIONS -->
 <section id="solutions" class="sec bt" style="padding-top:168px">
 <div class="wrap">
 <div class="sec-head" data-reveal>
 <div><span class="eyebrow">Solutions</span><h2 class="h2">What can we do for your business?</h2></div>
 <p class="lede">Seven areas where we implement, from a single workflow to custom software. Every engagement starts with discovery, so what we build depends on your processes, your systems and what they can connect to.</p>
+</div>
+<div class="xp" data-xp>
+<div class="xp-stage" data-xp-stage style="--sx:14.6%;--sy:24.7%;--sr:9%">
+<div class="xp-img">
+<picture><source media="(max-width:700px)" srcset="/assets/exploded-m.webp"><img src="/assets/exploded.webp" alt="Exploded view of a precision chrome machine in seven parts, one for each area we work in" width="1800" height="1005" loading="lazy" decoding="async"></picture>
+<div class="xp-shade" aria-hidden="true"></div>
+<button type="button" class="xp-dot" style="--x:14.6%;--y:24.7%;--r:9%" data-xp-dot data-id="sales-recovery" data-n="01" data-t="Sales recovery" data-o="Recover opportunities already in your pipeline." aria-label="Sales recovery"><span></span></button>
+<button type="button" class="xp-dot" style="--x:27.1%;--y:33.6%;--r:5.5%" data-xp-dot data-id="ai-reception" data-n="02" data-t="AI reception &amp; customer care" data-o="Respond faster and capture more enquiries." aria-label="AI reception and customer care"><span></span></button>
+<button type="button" class="xp-dot" style="--x:38.3%;--y:41.9%;--r:7.5%" data-xp-dot data-id="admin-automation" data-n="03" data-t="Administration automation" data-o="Reduce repetitive manual work." aria-label="Administration automation"><span></span></button>
+<button type="button" class="xp-dot" style="--x:50.8%;--y:51.6%;--r:7.5%" data-xp-dot data-id="ai-employees" data-n="05" data-t="AI employees" data-o="Increase team capacity." aria-label="AI employees"><span></span></button>
+<button type="button" class="xp-dot" style="--x:63.3%;--y:59.8%;--r:7.5%" data-xp-dot data-id="management-intelligence" data-n="06" data-t="Management intelligence" data-o="Give owners better visibility." aria-label="Management intelligence"><span></span></button>
+<button type="button" class="xp-dot" style="--x:77.1%;--y:70.3%;--r:9%" data-xp-dot data-id="custom-software" data-n="07" data-t="Custom software" data-o="Software built around how your business actually works." aria-label="Custom software"><span></span></button>
+<button type="button" class="xp-dot" style="--x:90.4%;--y:83%;--r:5.5%" data-xp-dot data-id="connected-systems" data-n="04" data-t="Connected business systems" data-o="Reduce double handling." aria-label="Connected business systems"><span></span></button>
+</div>
+<div class="xp-label" aria-live="polite"><span class="mono" data-xp-n>01 / 07</span><b data-xp-t>Sales recovery</b><small data-xp-o>Recover opportunities already in your pipeline.</small><a class="tlink" data-xp-a href="/audit?service=sales-recovery" data-track="cta_click" data-track-label="xp_part">Include in my free audit →</a></div>
+</div>
+<p class="xp-hint mono">Scroll to inspect each part, or select one</p>
 </div>
 <div class="caps" data-wipe>
 <a href="/audit?service=sales-recovery" class="cap" data-track="cta_click" data-track-label="solution_sales-recovery" aria-label="Sales recovery: include this in my free audit">
@@ -461,6 +525,25 @@
 </div>
 </section>
 
+<!-- HOW IT WORKS: the chrome A assembles as the section scrolls -->
+<section id="how" data-a="asm" class="asm" aria-label="How it works">
+<div class="asm-glow" aria-hidden="true"></div>
+<div class="asm-stage" aria-hidden="true">
+<img class="asm-still" src="/assets/favicon.svg" alt="" width="360" height="360">
+<canvas data-a="asm-canvas" class="asm-canvas"></canvas>
+<div class="asm-floor"></div>
+</div>
+<div class="asm-copy">
+<div class="asm-meta"><span class="eyebrow">How it works</span><span class="asm-rail"><span data-a="asm-fill"></span></span><span class="mono asm-count" data-a="asm-count">01 / 04</span></div>
+<div data-a="asm-steps" class="asm-steps">
+<div class="asm-step"><span class="mono">Step 01</span><h2 class="asm-h">Discover.</h2><p>Complete the free efficiency audit and tell us how your business operates.</p></div>
+<div class="asm-step"><span class="mono">Step 02</span><h2 class="asm-h">Identify.</h2><p>We review your processes and prioritise opportunities by impact, cost and feasibility.</p></div>
+<div class="asm-step"><span class="mono">Step 03</span><h2 class="asm-h">Implement.</h2><p>We configure and test the agreed automations around your existing systems.</p></div>
+<div class="asm-step"><span class="mono">Step 04</span><h2 class="asm-h"><span class="chrome">Optimise.</span></h2><p>We monitor performance, resolve issues and refine workflows under an agreed support arrangement.</p><a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="how_audit">Find out what your business could automate <span class="arr" aria-hidden="true">→</span></a></div>
+</div>
+</div>
+</section>
+
 <!-- ROI -->
 <section id="roi" class="sec wrap">
 <div class="sec-head" data-reveal>
@@ -491,71 +574,6 @@
 <p class="ro-note">This is estimated capacity value, not guaranteed cash savings: the value of time your team could put toward higher-value work. Figures are indicative and depend on what discovery finds.</p>
 <div class="actions"><a href="/audit" class="btn btn-solid" data-roi-link data-track="cta_click" data-track-label="roi_audit">Send these figures with my audit <span class="arr" aria-hidden="true">→</span></a></div>
 </div>
-</div>
-</section>
-
-<!-- PRICING SUMMARY -->
-<section id="pricing" class="sec bt">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<div><span class="eyebrow">Pricing</span><h2 class="h2">Clear starting points. Confirmed before we begin.</h2></div>
-<p class="lede">Every engagement starts with the free audit. Scope and cost are agreed in writing before any work starts.</p>
-</div>
-<!-- pricing:summary:start -->
-<div class="px-list" data-wipe>
-<a class="px-row is-feat" href="/audit" data-track="pricing_cta" data-track-label="audit">
-<span class="px-n">01</span>
-<span class="px-name">Free Business Efficiency Audit</span>
-<span class="px-sum">Initial assessment and identification of opportunities.</span>
-<span class="px-price">Free</span>
-<span class="px-arr" aria-hidden="true">→</span>
-</a>
-<a class="px-row" href="/audit?service=roadmap" data-track="pricing_cta" data-track-label="roadmap">
-<span class="px-n">02</span>
-<span class="px-name">Automation Roadmap</span>
-<span class="px-sum">Detailed discovery, a prioritised workflow plan and an implementation proposal.</span>
-<span class="px-price">$499</span>
-<span class="px-arr" aria-hidden="true">→</span>
-</a>
-<a class="px-row" href="/audit?service=individual" data-track="pricing_cta" data-track-label="individual">
-<span class="px-n">03</span>
-<span class="px-name">Individual Automation</span>
-<span class="px-sum">One defined workflow, configured, tested and handed over.</span>
-<span class="px-price">From $499</span>
-<span class="px-arr" aria-hidden="true">→</span>
-</a>
-<a class="px-row" href="/audit?service=ai-employees" data-track="pricing_cta" data-track-label="ai-employee">
-<span class="px-n">04</span>
-<span class="px-name">AI Employee</span>
-<span class="px-sum">One role-specific assistant with agreed knowledge, permissions and escalation rules.</span>
-<span class="px-price">From $999</span>
-<span class="px-arr" aria-hidden="true">→</span>
-</a>
-<a class="px-row" href="/audit?service=package" data-track="pricing_cta" data-track-label="package">
-<span class="px-n">05</span>
-<span class="px-name">Business Automation Package</span>
-<span class="px-sum">Multiple agreed workflows and integrations, delivered as one project.</span>
-<span class="px-price">From $2,999</span>
-<span class="px-arr" aria-hidden="true">→</span>
-</a>
-<a class="px-row" href="/audit?service=custom-software" data-track="pricing_cta" data-track-label="custom-software">
-<span class="px-n">06</span>
-<span class="px-name">Custom Software</span>
-<span class="px-sum">Web and cloud applications, internal tools and integrations, scoped and quoted after discovery.</span>
-<span class="px-price">Quoted</span>
-<span class="px-arr" aria-hidden="true">→</span>
-</a>
-<a class="px-row" href="/audit?service=managed" data-track="pricing_cta" data-track-label="managed">
-<span class="px-n">07</span>
-<span class="px-name">Managed Automation</span>
-<span class="px-sum">Monitoring, maintenance and agreed ongoing support.</span>
-<span class="px-price">$199–$999<small>/month</small></span>
-<span class="px-arr" aria-hidden="true">→</span>
-</a>
-</div>
-<p class="px-note">All prices in AUD. Third-party software, usage charges and custom development may be additional. Scope and costs are confirmed in writing before any work begins. Support is provided under an agreed arrangement. We don't offer unlimited support.</p>
-<!-- pricing:summary:end -->
-<div style="margin-top:36px"><a class="tlink" href="/pricing" data-track="cta_click" data-track-label="pricing_full">Full pricing and inclusions →</a></div>
 </div>
 </section>
 
@@ -645,6 +663,73 @@
 
 </section>
 
+<!-- DAYLIGHT: pricing and questions on paper -->
+<div class="day" data-day>
+<!-- PRICING SUMMARY -->
+<section id="pricing" class="sec">
+<div class="wrap">
+<div class="sec-head" data-reveal>
+<div><span class="eyebrow">Pricing</span><h2 class="h2">Clear starting points. Confirmed before we begin.</h2></div>
+<p class="lede">Every engagement starts with the free audit. Scope and cost are agreed in writing before any work starts.</p>
+</div>
+<!-- pricing:summary:start -->
+<div class="px-list" data-wipe>
+<a class="px-row is-feat" href="/audit" data-track="pricing_cta" data-track-label="audit">
+<span class="px-n">01</span>
+<span class="px-name">Free Business Efficiency Audit</span>
+<span class="px-sum">Initial assessment and identification of opportunities.</span>
+<span class="px-price">Free</span>
+<span class="px-arr" aria-hidden="true">→</span>
+</a>
+<a class="px-row" href="/audit?service=roadmap" data-track="pricing_cta" data-track-label="roadmap">
+<span class="px-n">02</span>
+<span class="px-name">Automation Roadmap</span>
+<span class="px-sum">Detailed discovery, a prioritised workflow plan and an implementation proposal.</span>
+<span class="px-price">$499</span>
+<span class="px-arr" aria-hidden="true">→</span>
+</a>
+<a class="px-row" href="/audit?service=individual" data-track="pricing_cta" data-track-label="individual">
+<span class="px-n">03</span>
+<span class="px-name">Individual Automation</span>
+<span class="px-sum">One defined workflow, configured, tested and handed over.</span>
+<span class="px-price">From $499</span>
+<span class="px-arr" aria-hidden="true">→</span>
+</a>
+<a class="px-row" href="/audit?service=ai-employees" data-track="pricing_cta" data-track-label="ai-employee">
+<span class="px-n">04</span>
+<span class="px-name">AI Employee</span>
+<span class="px-sum">One role-specific assistant with agreed knowledge, permissions and escalation rules.</span>
+<span class="px-price">From $999</span>
+<span class="px-arr" aria-hidden="true">→</span>
+</a>
+<a class="px-row" href="/audit?service=package" data-track="pricing_cta" data-track-label="package">
+<span class="px-n">05</span>
+<span class="px-name">Business Automation Package</span>
+<span class="px-sum">Multiple agreed workflows and integrations, delivered as one project.</span>
+<span class="px-price">From $2,999</span>
+<span class="px-arr" aria-hidden="true">→</span>
+</a>
+<a class="px-row" href="/audit?service=custom-software" data-track="pricing_cta" data-track-label="custom-software">
+<span class="px-n">06</span>
+<span class="px-name">Custom Software</span>
+<span class="px-sum">Web and cloud applications, internal tools and integrations, scoped and quoted after discovery.</span>
+<span class="px-price">Quoted</span>
+<span class="px-arr" aria-hidden="true">→</span>
+</a>
+<a class="px-row" href="/audit?service=managed" data-track="pricing_cta" data-track-label="managed">
+<span class="px-n">07</span>
+<span class="px-name">Managed Automation</span>
+<span class="px-sum">Monitoring, maintenance and agreed ongoing support.</span>
+<span class="px-price">$199–$999<small>/month</small></span>
+<span class="px-arr" aria-hidden="true">→</span>
+</a>
+</div>
+<p class="px-note">All prices in AUD. Third-party software, usage charges and custom development may be additional. Scope and costs are confirmed in writing before any work begins. Support is provided under an agreed arrangement. We don't offer unlimited support.</p>
+<!-- pricing:summary:end -->
+<div style="margin-top:36px"><a class="tlink" href="/pricing" data-track="cta_click" data-track-label="pricing_full">Full pricing and inclusions →</a></div>
+</div>
+</section>
+
 <!-- FAQ -->
 <section id="faq" class="sec wrap bt" style="border-top:0">
 <div class="split">
@@ -660,16 +745,21 @@
 </div>
 </section>
 
+</div>
 <!-- FINAL CTA -->
 <section id="start" class="fin">
+<div class="doors" data-doors aria-hidden="true">
+<div class="door door-l"><img src="/assets/favicon.svg" alt=""></div>
+<div class="door door-r"><img src="/assets/favicon.svg" alt=""></div>
+</div>
 <video src="/assets/warehouse.mp4" poster="/assets/warehouse-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
 <div class="sh" aria-hidden="true"></div>
 <div class="wrap fin-in">
-<span class="eyebrow rule" data-reveal>Free business efficiency audit</span>
-<h2 class="h2" data-reveal><span class="chrome">Stop paying people to do work your systems could <span class="serif">handle.</span></span></h2>
-<p class="lede" data-reveal>Find out where your business could recover time, improve sales and operate more efficiently.</p>
-<div class="actions" data-reveal><a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="final_audit">Get my free business efficiency audit <span class="arr" aria-hidden="true">→</span></a></div>
-<div class="contact" data-stagger>
+<span class="eyebrow rule">Free business efficiency audit</span>
+<h2 class="h2"><span class="chrome">Stop paying people to do work your systems could <span class="serif">handle.</span></span></h2>
+<p class="lede">Find out where your business could recover time, improve sales and operate more efficiently.</p>
+<div class="actions"><a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="final_audit">Get my free business efficiency audit <span class="arr" aria-hidden="true">→</span></a></div>
+<div class="contact">
 <a href="mailto:info@assemblysystems.com.au" class="lnk"><span class="mono">Email</span><b>info@assemblysystems.com.au</b></a>
 <a href="tel:+61439308942" class="lnk"><span class="mono">Phone</span><b>0439 308 942</b></a>
 <div><span class="mono">Studio</span><b>Gold Coast, QLD</b></div>
@@ -699,6 +789,7 @@
 <script src="/assets/ScrollTrigger.min.js"></script>
 <script src="/assets/lenis.min.js"></script>
 <script src="/assets/roi.js"></script>
+<script src="/assets/sequence.js"></script>
 <script src="/assets/SplitText.min.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/home.js"></script>
