@@ -158,6 +158,22 @@ if (bezel) g.to(bezel, { yPercent: 22, rotation: 90, ease: 'none', scrollTrigger
     .to(lines[1], { opacity: 0, y: -40, duration: 0.07 }, 0.62).to(lines[2], { opacity: 1, y: 0, duration: 0.08 }, 0.68);
 })();
 
+// ---------------------------------------------------------------- Leak: chrome seeps from the seam as the four problems step through
+(function leak() {
+  var sec = one('[data-leak]'); if (!sec || !window.AssemblySeq) return;
+  var seq = window.AssemblySeq.create(one('[data-seq]', sec));
+  var items = arr('[data-leak-list] li', sec), num = one('[data-leak-n]', sec), fill = one('[data-leak-fill]', sec), cur = 0;
+  sec.classList.add('seq-live');
+  g.set(items.slice(1), { opacity: 0, y: 30 });
+  var tl = g.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=' + (mobile ? 1800 : 2400), pin: true, pinSpacing: true, anticipatePin: 1, scrub: 0.5,
+    onUpdate: function (st) {
+      seq.setProgress(st.progress); if (fill) fill.style.transform = 'scaleX(' + st.progress.toFixed(3) + ')';
+      var i = Math.min(3, Math.floor(st.progress * 4)); if (i !== cur && num) { cur = i; num.textContent = '0' + (i + 1) + ' / 04'; }
+    } } });
+  tl.to({}, { duration: 1 }, 0);
+  items.forEach(function (el, i) { if (!i) return; var c = i / 4; tl.to(items[i - 1], { opacity: 0, y: -30, duration: 0.05 }, c - 0.05).to(el, { opacity: 1, y: 0, duration: 0.06 }, c); });
+})();
+
 // ---------------------------------------------------------------- Exploded view: scrolling walks the spotlight along the machine
 if (xp && xpGo) {
   ST.create({ trigger: one('[data-xp-stage]'), start: mobile ? 'top 12%' : 'center center', end: '+=' + (mobile ? 1600 : 2400), pin: xp, pinSpacing: true, anticipatePin: 1,

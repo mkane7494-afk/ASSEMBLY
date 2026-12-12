@@ -88,6 +88,21 @@
 .seq-line{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(30px,4.4vw,64px);line-height:1.04;letter-spacing:-.035em;color:#F2F2F4}
 @media (max-width:760px){.seq-shade{background:linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,.2) 18%,rgba(10,10,11,.55) 55%,#0A0A0B 100%)}.seq-copy{align-items:flex-end;padding-bottom:18vh}}
 
+.leak{height:auto;min-height:100vh}
+.leak .seq{left:auto;width:62%}
+.leak .seq-shade{background:linear-gradient(90deg,#0A0A0B 0%,#0A0A0B 38%,rgba(10,10,11,.55) 48%,rgba(10,10,11,0) 64%),linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 14%,rgba(10,10,11,0) 86%,#0A0A0B 100%)}
+.leak-copy{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-top:120px;padding-bottom:120px}
+.leak-h{max-width:640px}.leak-lede{max-width:460px}
+.leak-meta{display:none;align-items:center;gap:16px;margin-top:12px}
+.seq-live .leak-meta{display:flex}.seq-live .leak-rail{display:block}
+.leak-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;max-width:480px;border-top:1px solid var(--line3)}
+.leak-list li{display:flex;flex-direction:column;gap:8px;padding:20px 0;border-bottom:1px solid var(--line2)}
+.leak-list b{font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(20px,1.9vw,27px);letter-spacing:-.025em}
+.leak-list span{font-size:16px;line-height:1.7;color:var(--mut)}
+.seq-live .leak-list{display:grid;border:0}.seq-live .leak-list li{grid-area:1/1;border:0;padding:0}
+.leak.seq-live{height:100vh}.leak.seq-live .leak-copy{min-height:0;height:100%;padding-top:80px;padding-bottom:40px}
+@media (max-width:760px){.leak .seq{left:0;width:100%}.leak .seq-shade{background:linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,.86) 40%,rgba(10,10,11,.55) 100%)}.leak .seq{top:auto;height:45%}.leak.seq-live .leak-copy{justify-content:flex-start;padding-top:96px;gap:16px}.leak-lede{display:none}}
+
 /* exploded view: one part per solution */
 .xp{margin-top:72px}
 .xp-stage{position:relative;width:100%;margin:0 auto;max-width:1320px}
@@ -395,23 +410,23 @@
 </div>
 </div>
 </section>
-<!-- PROBLEM -->
-<section id="problem" class="sec wrap">
-<div class="split">
-<div class="prob-left" data-reveal>
+<!-- PROBLEM: liquid chrome seeps from the seam as the problems step through -->
+<section id="problem" class="seq-sec leak" data-leak aria-label="The problem">
+<div class="seq" data-seq="/assets/seq/leak" data-frames="97" data-ext="webp" data-focus-x="1" aria-hidden="true"><canvas data-seq-canvas></canvas></div>
+<div class="seq-shade" aria-hidden="true"></div>
+<div class="wrap leak-copy">
 <span class="eyebrow">The problem</span>
-<h2 class="h2">Your business might not need more people. It might need better systems.</h2>
-<p class="lede">As businesses grow, so does the work behind the scenes. More enquiries, more paperwork, more software and more time spent keeping everything connected. We identify where that work can be simplified or automated.</p>
-</div>
-<div class="rows" data-wipe>
-<div class="row"><span class="n">01</span><h3>Missed sales opportunities</h3><p>Enquiries that wait too long for a reply, quotes nobody follows up and customers who quietly stop buying.</p></div>
-<div class="row"><span class="n">02</span><h3>Repetitive administration</h3><p>Copying details between systems, chasing paperwork and keying in orders and invoices by hand.</p></div>
-<div class="row"><span class="n">03</span><h3>Disconnected systems</h3><p>Accounting, CRM, ecommerce and inventory that don't talk to each other, so your team becomes the integration.</p></div>
-<div class="row"><span class="n">04</span><h3>Limited management visibility</h3><p>Rebuilding the same reports every week, and finding problems only after they've cost money.</p></div>
-</div>
+<h2 class="h2 leak-h">Your business might not need more people. It might need better <span class="serif">systems.</span></h2>
+<p class="lede leak-lede">As businesses grow, so does the work behind the scenes. We find where that work can be simplified or automated.</p>
+<div class="leak-meta"><span class="mono" data-leak-n>01 / 04</span><span class="asm-rail leak-rail"><span data-leak-fill></span></span></div>
+<ol class="leak-list" data-leak-list>
+<li><b>Missed sales opportunities</b><span>Enquiries that wait too long for a reply, quotes nobody follows up and customers who quietly stop buying.</span></li>
+<li><b>Repetitive administration</b><span>Copying details between systems, chasing paperwork and keying in orders and invoices by hand.</span></li>
+<li><b>Disconnected systems</b><span>Accounting, CRM, ecommerce and inventory that don't talk to each other, so your team becomes the integration.</span></li>
+<li><b>Limited management visibility</b><span>Rebuilding the same reports every week, and finding problems only after they've cost money.</span></li>
+</ol>
 </div>
 </section>
-
 <section class="marq" aria-label="Industries we work with: automotive, trades, manufacturing, distribution, wholesale, retail and professional services">
 <div class="marq-track" data-marquee aria-hidden="true">
 <div class="marq-set"><span>Built for</span><span>Automotive</span><i></i><span>Trades</span><i></i><span>Manufacturing</span><i></i><span>Distribution</span><i></i><span>Wholesale</span><i></i><span>Retail</span><i></i><span>Professional services</span><i></i></div>
