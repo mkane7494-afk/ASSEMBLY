@@ -5,6 +5,7 @@ Marketing site for **Assembly Business Systems Co Pty Ltd**: static HTML, deploy
 ## Structure
 - `index.html`: the landing page (markup, styles and motion script inline)
 - `privacy.html`: privacy policy (served at `/privacy`)
+- `assets/assembly-a.js`: the 3D chrome A for the "Assembled" scroll scene (three.js, bundled, loaded only when that section is near)
 - `assets/`: logo SVGs, product screenshots, footage (MP4 + poster frames), GSAP, ScrollTrigger and Lenis
 - `og.jpg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`
 - `vercel.json`: clean URLs, caching and security headers
