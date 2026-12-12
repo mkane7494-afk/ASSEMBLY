@@ -26,31 +26,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://assemblysystems.com.au/#org","name":"Assembly Business Systems Co Pty Ltd","alternateName":"Assembly","url":"https://assemblysystems.com.au/","logo":"https://assemblysystems.com.au/assets/assembly-horizontal-chrome-clear.svg","email":"info@assemblysystems.com.au","telephone":"+61 439 308 942","taxID":"ABN 69 703 626 831","address":{"@type":"PostalAddress","addressLocality":"Gold Coast","addressRegion":"QLD","addressCountry":"AU"},"brand":{"@type":"Brand","name":"BuildTrack Pro","url":"https://buildtrackpro.au"}},{"@type":"ProfessionalService","name":"Assembly Business Systems","url":"https://assemblysystems.com.au/","parentOrganization":{"@id":"https://assemblysystems.com.au/#org"},"areaServed":"AU","address":{"@type":"PostalAddress","addressLocality":"Gold Coast","addressRegion":"QLD","addressCountry":"AU"},"knowsAbout":["Business process automation","AI implementation","Systems integration","Sales recovery workflows","Administration automation","Management reporting"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700&amp;family=Inter+Tight:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700&amp;family=Inter+Tight:wght@400;500&amp;family=Fraunces:ital,opsz,wght@1,9..144,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 /* ---------- hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 50% at 78% 0%,rgba(232,235,240,.07) 0%,rgba(10,10,11,0) 70%),var(--bg)}
-.hero-in{position:relative;padding-top:150px;display:flex;flex-direction:column;gap:34px}
-.hero h1{max-width:1260px}
-.hero h1 .l2{display:block;margin-top:.14em}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 65% 55% at 72% 8%,rgba(232,235,240,.08) 0%,rgba(10,10,11,0) 70%),var(--bg)}
+.hero-in{position:relative;padding-top:196px;display:flex;flex-direction:column;gap:52px}
+.hero-eyebrow{display:flex;align-items:center;gap:18px;font-family:var(--wide);font-stretch:125%;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.hero-eyebrow span{width:40px;height:1px;background:var(--dim)}
+.hero-h1{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(34px,6.3vw,98px);line-height:1;letter-spacing:-.035em;max-width:1240px}
+.serif{font-family:'Fraunces',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;padding-right:.05em}
 .hero-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 80px;align-items:end}
-.hero-row .lede{font-size:19px;max-width:580px}
-.hero-row .actions{align-self:end}
-.hero-tag{display:flex;align-items:center;gap:16px}.hero-tag::before{content:"";width:40px;height:1px;background:var(--faint)}
-.flow{position:relative;margin-top:14px;padding:0 0 56px;border-top:1px solid var(--line)}
-.flow-cap{display:flex;justify-content:space-between;gap:16px;padding:20px 0 0}
-.flow svg{display:block;width:100%;height:auto;overflow:visible}
-.flow .fl-path{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1}
-.flow .fl-path.out{stroke:rgba(255,255,255,.24)}
-.flow .fl-dot{fill:#0A0A0B;stroke:rgba(255,255,255,.55);stroke-width:1}
-.flow .fl-lbl{fill:#A6A6AE;font-family:'Inter Tight',system-ui,sans-serif;font-size:14px}
-.flow .fl-lbl.out{fill:#F2F2F4}
-.flow .fl-pulse{fill:#F2F2F4}
-.flow .fl-ring{fill:none;stroke:rgba(255,255,255,.2)}
-.flow .fl-core{fill:#111113;stroke:rgba(255,255,255,.35)}
-.flow-m{display:none}
-@media (max-width:760px){.flow-d{display:none}.flow-m{display:block}.flow .fl-lbl{font-size:12.5px}.hero-in{padding-top:136px;gap:30px}}
+.hero-lede{margin:0;font-size:19px;line-height:1.7;color:var(--mut);max-width:540px}
+.hero-cta{display:flex;flex-direction:column;gap:22px}
+.hero-tag{font-size:14px;line-height:1.6;color:var(--dim)}
+.hero-foot{display:flex;flex-direction:column;padding-top:48px}
+.hero-rule{height:1px;background:rgba(255,255,255,.16)}
+.hero-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.hero-index a{padding:26px 24px 36px 0;display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.hero-index span{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.hero-index b{font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:15px;letter-spacing:-.01em;color:var(--tx)}
+@media (max-width:760px){.hero-eyebrow{letter-spacing:.18em;gap:12px}.hero-eyebrow span{width:24px}.hero-in{padding-top:140px;gap:36px}.hero-lede{font-size:17px}.hero [data-a="bezel"]{right:-420px!important;top:40px!important;opacity:.22!important}.hero-index{grid-template-columns:1fr 1fr}.hero-index a{padding:20px 12px 24px 0}}
 
 /* marquee */
 .marq{background:var(--bg);padding:28px 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -67,36 +63,21 @@
 .row p{grid-column:2;margin:0;font-size:16px;line-height:1.7;color:var(--mut);max-width:520px}
 .prob-left{display:flex;flex-direction:column;gap:28px;position:sticky;top:120px}
 
-/* solutions selector */
-.sol{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px 88px;align-items:start;margin-top:96px}
-.sol-tabs{display:flex;flex-direction:column;border-top:1px solid var(--line2);position:sticky;top:120px}
-.sol-tab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:10px;padding:24px 0;border-bottom:1px solid var(--line2);color:#5E5E66;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(18px,1.7vw,24px);letter-spacing:-.025em;transition:color .5s}
-.sol-tab .n{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;color:var(--dim)}
-.sol-tab .a{opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .6s var(--ease);font-size:15px}
-.sol-tab:hover,.sol-tab[aria-selected="true"]{color:var(--tx)}
-.sol-tab[aria-selected="true"] .a{opacity:1;transform:none}
-.sol-tab:focus-visible{outline-offset:-1px}
-.sol-panels{position:relative}
-.sol-panel{display:flex;flex-direction:column;gap:30px;padding:44px;border:1px solid var(--line2);background:linear-gradient(165deg,#141416 0%,#0C0C0E 70%);position:relative;overflow:hidden}
-.sol-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 340px at var(--mx,85%) var(--my,0%),rgba(255,255,255,.06),rgba(255,255,255,0) 70%)}
-.sol-panel>*{position:relative}
-.sol-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.sol-panel h3{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(26px,2.8vw,40px);line-height:1.05;letter-spacing:-.035em}
-.sol-dl{margin:0;display:flex;flex-direction:column}
-.sol-dl div{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--line)}
-.sol-dl dt{font-family:var(--wide);font-stretch:125%;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--tx);padding-top:5px}
-.sol-dl dd{margin:0;font-size:16px;line-height:1.65;color:var(--mut)}
-.sol-ex{padding:22px 24px;border-left:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.025)}
-.sol-ex span{display:block;margin-bottom:8px}
-.sol-ex p{margin:0;font-size:15.5px;line-height:1.7;color:#D2D2D8}
-.sol-note{margin:28px 0 0;font-size:14px;line-height:1.7;color:var(--dim);max-width:640px}
-.sol.live .sol-panel{display:none}.sol.live .sol-panel.on{display:flex}
-@media (max-width:900px){
-.sol{grid-template-columns:1fr;margin-top:64px}.sol-tabs{display:none}
-.sol-panels{display:flex;flex-direction:column;gap:18px}.sol.live .sol-panel{display:flex}
-.sol-panel{padding:28px 22px}.sol-dl div{grid-template-columns:1fr}
-.prob-left{position:static}
-}
+/* solutions: editorial rows */
+.caps{display:flex;flex-direction:column;border-top:1px solid var(--line3);margin-top:88px}
+.cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 40px;padding:44px 24px;border-bottom:1px solid rgba(255,255,255,.1);text-decoration:none;color:var(--tx);transition:background-color .7s var(--ease)}
+.cap:hover{background:#101012;color:var(--tx)}
+.cap-n{flex:0 0 48px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.cap-t{flex:1 1 320px;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(21px,2.5vw,36px);letter-spacing:-.03em;line-height:1.1;transition:transform .8s var(--ease)}
+.cap:hover .cap-t{transform:translateX(16px)}
+.cap-d{flex:1 1 380px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.75;color:var(--mut)}
+.cap-d b{font-weight:500;color:var(--tx)}
+.cap-d small{font-size:14.5px;line-height:1.7;color:var(--dim)}
+.cap-d .serif{font-size:15.5px;color:#C8C8CE}
+.cap-arr{flex:0 0 auto;font-size:20px;color:var(--dim);transition:transform .8s var(--ease),color .4s}
+.cap:hover .cap-arr{transform:translateX(8px);color:#fff}
+.sol-note{margin:32px 0 0;font-size:14px;line-height:1.7;color:var(--dim);max-width:720px}
+@media (max-width:700px){.cap{padding:32px 0;gap:12px}.cap-n{flex-basis:100%}.cap-arr{display:none}.prob-left{position:static}}
 
 /* hook pin */
 .pin{background:var(--bg);padding:200px var(--gut);position:relative;overflow:hidden}
@@ -109,10 +90,10 @@
 
 /* examples */
 .ex-wrap{overflow:hidden}
-.ex-track{display:flex;gap:24px;padding:0 var(--gut);width:max-content}
-.ex{width:min(560px,82vw);flex:0 0 auto;border:1px solid var(--line2);background:linear-gradient(165deg,#131315 0%,#0B0B0D 75%);padding:36px;display:flex;flex-direction:column;gap:28px;min-height:470px}
+.ex-track{display:flex;gap:0;padding:0 var(--gut);width:max-content}
+.ex{width:min(500px,82vw);flex:0 0 auto;border-left:1px solid var(--line3);padding:6px 56px 6px 32px;display:flex;flex-direction:column;gap:26px;min-height:420px}
+.ex h3{font-size:clamp(24px,2.3vw,34px)!important}
 .ex-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.ex-tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:6px 11px;border:1px solid var(--line3);border-radius:999px}
 .ex h3{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(22px,2.1vw,30px);line-height:1.1;letter-spacing:-.03em}
 .ex-steps{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column}
 .ex-steps li{display:grid;grid-template-columns:22px 1fr;gap:4px 18px;position:relative;padding-bottom:26px}
@@ -124,7 +105,7 @@
 .ex-steps span{grid-column:2;font-size:15.5px;line-height:1.65;color:#D2D2D8}
 .ex-end{width:min(420px,82vw);flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:36px}
 .ex-hint{margin-top:28px}
-@media (max-width:860px){.ex-track{flex-direction:column;width:auto}.ex,.ex-end{width:auto;min-height:0;padding:28px 22px}.ex-end{padding:12px 0}}
+@media (max-width:860px){.ex-track{flex-direction:column;width:auto;gap:56px}.ex,.ex-end{width:auto;min-height:0;padding:0 0 0 20px}.ex-end{padding:0;border:0}}
 
 /* how (assembled 3D) */
 .asm{position:relative;background:var(--bg2);overflow:hidden;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;border-top:1px solid var(--line)}
@@ -177,7 +158,7 @@
 .rf input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C7CCD3 55%,#7E858F);border:0;box-shadow:0 2px 10px rgba(0,0,0,.6)}
 .rf input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C7CCD3 55%,#7E858F);border:0}
 .rf input[type=range]:focus-visible{outline:1px solid var(--tx);outline-offset:4px}
-.roi-out{position:sticky;top:110px;border:1px solid var(--line2);background:linear-gradient(165deg,#141416 0%,#0B0B0D 75%);padding:40px;display:flex;flex-direction:column;gap:28px}
+.roi-out{position:sticky;top:110px;border-top:1px solid var(--line3);padding:32px 0 0;display:flex;flex-direction:column;gap:30px}
 .ro-big{display:flex;flex-direction:column;gap:10px}
 .ro-big b{font-family:var(--wide);font-stretch:125%;font-weight:600;font-size:clamp(44px,5.4vw,80px);line-height:.95;letter-spacing:-.04em}
 .ro-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line2)}
@@ -194,7 +175,7 @@
 .ro-bar i em{position:absolute;inset:0;transform-origin:left center;background:linear-gradient(90deg,#7E858F,#F2F2F4)}
 .ro-bar.cost i em{background:#55555C}
 .ro-note{margin:0;font-size:13.5px;line-height:1.65;color:var(--dim)}
-@media (max-width:960px){.roi{grid-template-columns:minmax(0,1fr)}.roi-out{position:static;padding:28px 22px}.rf{grid-template-columns:minmax(0,1fr) 104px}.ro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:960px){.roi{grid-template-columns:minmax(0,1fr)}.roi-out{position:static;padding:28px 0 0}.rf{grid-template-columns:minmax(0,1fr) 104px}.ro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 
 /* pricing summary */
 .px-list{border-top:1px solid var(--line3);margin-top:80px}
@@ -216,7 +197,7 @@
 .btk-copy{display:flex;flex-direction:column;gap:30px}
 .btk-name{display:flex;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.chips li{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#C8C8CE;padding:7px 11px;border:1px solid var(--line2)}
+.chips{gap:0 14px}.chips li{font-family:var(--wide);font-stretch:125%;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#C8C8CE}.chips li+li::before{content:"·";margin-right:14px;color:var(--faint)}
 .mock{display:block;perspective:1800px}
 .mock>div{transform-origin:50% 100%;border:1px solid rgba(255,255,255,.14);background:var(--panel2);padding:10px}
 .mock img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top}
@@ -292,20 +273,37 @@
 <main id="main">
 <!-- HERO -->
 <section id="top" class="hero">
+<div data-a="glint" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -40%; width: 26%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0) 100%); transform: skewX(-18deg); pointer-events: none; opacity: 0; z-index: 2;"></div>
+<div data-a="bezel" aria-hidden="true" style="position: absolute; right: -220px; top: 60px; width: 860px; height: 860px; opacity: 0.34; pointer-events: none;">
+<svg viewBox="0 0 600 600" width="100%" height="100%">
+<g stroke="#C8CBD0" fill="none">
+<circle cx="300" cy="300" r="292" stroke-width="1"></circle>
+<g><line x1="300.0" y1="14.0" x2="300.0" y2="38.0" stroke-width="1.6"></line><line x1="315.0" y1="14.4" x2="314.6" y2="21.4" stroke-width="0.7"></line><line x1="329.9" y1="15.6" x2="329.2" y2="22.5" stroke-width="0.7"></line><line x1="344.7" y1="17.5" x2="343.6" y2="24.4" stroke-width="0.7"></line><line x1="359.5" y1="20.2" x2="358.0" y2="27.1" stroke-width="0.7"></line><line x1="374.0" y1="23.7" x2="370.9" y2="35.3" stroke-width="0.7"></line><line x1="388.4" y1="28.0" x2="386.2" y2="34.7" stroke-width="0.7"></line><line x1="402.5" y1="33.0" x2="400.0" y2="39.5" stroke-width="0.7"></line><line x1="416.3" y1="38.7" x2="413.5" y2="45.1" stroke-width="0.7"></line><line x1="429.8" y1="45.2" x2="426.7" y2="51.4" stroke-width="0.7"></line><line x1="443.0" y1="52.3" x2="431.0" y2="73.1" stroke-width="1.6"></line><line x1="455.8" y1="60.1" x2="452.0" y2="66.0" stroke-width="0.7"></line><line x1="468.1" y1="68.6" x2="464.0" y2="74.3" stroke-width="0.7"></line><line x1="480.0" y1="77.7" x2="475.6" y2="83.2" stroke-width="0.7"></line><line x1="491.4" y1="87.5" x2="486.7" y2="92.7" stroke-width="0.7"></line><line x1="502.2" y1="97.8" x2="493.7" y2="106.3" stroke-width="0.7"></line><line x1="512.5" y1="108.6" x2="507.3" y2="113.3" stroke-width="0.7"></line><line x1="522.3" y1="120.0" x2="516.8" y2="124.4" stroke-width="0.7"></line><line x1="531.4" y1="131.9" x2="525.7" y2="136.0" stroke-width="0.7"></line><line x1="539.9" y1="144.2" x2="534.0" y2="148.0" stroke-width="0.7"></line><line x1="547.7" y1="157.0" x2="526.9" y2="169.0" stroke-width="1.6"></line><line x1="554.8" y1="170.2" x2="548.6" y2="173.3" stroke-width="0.7"></line><line x1="561.3" y1="183.7" x2="554.9" y2="186.5" stroke-width="0.7"></line><line x1="567.0" y1="197.5" x2="560.5" y2="200.0" stroke-width="0.7"></line><line x1="572.0" y1="211.6" x2="565.3" y2="213.8" stroke-width="0.7"></line><line x1="576.3" y1="226.0" x2="564.7" y2="229.1" stroke-width="0.7"></line><line x1="579.8" y1="240.5" x2="572.9" y2="242.0" stroke-width="0.7"></line><line x1="582.5" y1="255.3" x2="575.6" y2="256.4" stroke-width="0.7"></line><line x1="584.4" y1="270.1" x2="577.5" y2="270.8" stroke-width="0.7"></line><line x1="585.6" y1="285.0" x2="578.6" y2="285.4" stroke-width="0.7"></line><line x1="586.0" y1="300.0" x2="562.0" y2="300.0" stroke-width="1.6"></line><line x1="585.6" y1="315.0" x2="578.6" y2="314.6" stroke-width="0.7"></line><line x1="584.4" y1="329.9" x2="577.5" y2="329.2" stroke-width="0.7"></line><line x1="582.5" y1="344.7" x2="575.6" y2="343.6" stroke-width="0.7"></line><line x1="579.8" y1="359.5" x2="572.9" y2="358.0" stroke-width="0.7"></line><line x1="576.3" y1="374.0" x2="564.7" y2="370.9" stroke-width="0.7"></line><line x1="572.0" y1="388.4" x2="565.3" y2="386.2" stroke-width="0.7"></line><line x1="567.0" y1="402.5" x2="560.5" y2="400.0" stroke-width="0.7"></line><line x1="561.3" y1="416.3" x2="554.9" y2="413.5" stroke-width="0.7"></line><line x1="554.8" y1="429.8" x2="548.6" y2="426.7" stroke-width="0.7"></line><line x1="547.7" y1="443.0" x2="526.9" y2="431.0" stroke-width="1.6"></line><line x1="539.9" y1="455.8" x2="534.0" y2="452.0" stroke-width="0.7"></line><line x1="531.4" y1="468.1" x2="525.7" y2="464.0" stroke-width="0.7"></line><line x1="522.3" y1="480.0" x2="516.8" y2="475.6" stroke-width="0.7"></line><line x1="512.5" y1="491.4" x2="507.3" y2="486.7" stroke-width="0.7"></line><line x1="502.2" y1="502.2" x2="493.7" y2="493.7" stroke-width="0.7"></line><line x1="491.4" y1="512.5" x2="486.7" y2="507.3" stroke-width="0.7"></line><line x1="480.0" y1="522.3" x2="475.6" y2="516.8" stroke-width="0.7"></line><line x1="468.1" y1="531.4" x2="464.0" y2="525.7" stroke-width="0.7"></line><line x1="455.8" y1="539.9" x2="452.0" y2="534.0" stroke-width="0.7"></line><line x1="443.0" y1="547.7" x2="431.0" y2="526.9" stroke-width="1.6"></line><line x1="429.8" y1="554.8" x2="426.7" y2="548.6" stroke-width="0.7"></line><line x1="416.3" y1="561.3" x2="413.5" y2="554.9" stroke-width="0.7"></line><line x1="402.5" y1="567.0" x2="400.0" y2="560.5" stroke-width="0.7"></line><line x1="388.4" y1="572.0" x2="386.2" y2="565.3" stroke-width="0.7"></line><line x1="374.0" y1="576.3" x2="370.9" y2="564.7" stroke-width="0.7"></line><line x1="359.5" y1="579.8" x2="358.0" y2="572.9" stroke-width="0.7"></line><line x1="344.7" y1="582.5" x2="343.6" y2="575.6" stroke-width="0.7"></line><line x1="329.9" y1="584.4" x2="329.2" y2="577.5" stroke-width="0.7"></line><line x1="315.0" y1="585.6" x2="314.6" y2="578.6" stroke-width="0.7"></line><line x1="300.0" y1="586.0" x2="300.0" y2="562.0" stroke-width="1.6"></line><line x1="285.0" y1="585.6" x2="285.4" y2="578.6" stroke-width="0.7"></line><line x1="270.1" y1="584.4" x2="270.8" y2="577.5" stroke-width="0.7"></line><line x1="255.3" y1="582.5" x2="256.4" y2="575.6" stroke-width="0.7"></line><line x1="240.5" y1="579.8" x2="242.0" y2="572.9" stroke-width="0.7"></line><line x1="226.0" y1="576.3" x2="229.1" y2="564.7" stroke-width="0.7"></line><line x1="211.6" y1="572.0" x2="213.8" y2="565.3" stroke-width="0.7"></line><line x1="197.5" y1="567.0" x2="200.0" y2="560.5" stroke-width="0.7"></line><line x1="183.7" y1="561.3" x2="186.5" y2="554.9" stroke-width="0.7"></line><line x1="170.2" y1="554.8" x2="173.3" y2="548.6" stroke-width="0.7"></line><line x1="157.0" y1="547.7" x2="169.0" y2="526.9" stroke-width="1.6"></line><line x1="144.2" y1="539.9" x2="148.0" y2="534.0" stroke-width="0.7"></line><line x1="131.9" y1="531.4" x2="136.0" y2="525.7" stroke-width="0.7"></line><line x1="120.0" y1="522.3" x2="124.4" y2="516.8" stroke-width="0.7"></line><line x1="108.6" y1="512.5" x2="113.3" y2="507.3" stroke-width="0.7"></line><line x1="97.8" y1="502.2" x2="106.3" y2="493.7" stroke-width="0.7"></line><line x1="87.5" y1="491.4" x2="92.7" y2="486.7" stroke-width="0.7"></line><line x1="77.7" y1="480.0" x2="83.2" y2="475.6" stroke-width="0.7"></line><line x1="68.6" y1="468.1" x2="74.3" y2="464.0" stroke-width="0.7"></line><line x1="60.1" y1="455.8" x2="66.0" y2="452.0" stroke-width="0.7"></line><line x1="52.3" y1="443.0" x2="73.1" y2="431.0" stroke-width="1.6"></line><line x1="45.2" y1="429.8" x2="51.4" y2="426.7" stroke-width="0.7"></line><line x1="38.7" y1="416.3" x2="45.1" y2="413.5" stroke-width="0.7"></line><line x1="33.0" y1="402.5" x2="39.5" y2="400.0" stroke-width="0.7"></line><line x1="28.0" y1="388.4" x2="34.7" y2="386.2" stroke-width="0.7"></line><line x1="23.7" y1="374.0" x2="35.3" y2="370.9" stroke-width="0.7"></line><line x1="20.2" y1="359.5" x2="27.1" y2="358.0" stroke-width="0.7"></line><line x1="17.5" y1="344.7" x2="24.4" y2="343.6" stroke-width="0.7"></line><line x1="15.6" y1="329.9" x2="22.5" y2="329.2" stroke-width="0.7"></line><line x1="14.4" y1="315.0" x2="21.4" y2="314.6" stroke-width="0.7"></line><line x1="14.0" y1="300.0" x2="38.0" y2="300.0" stroke-width="1.6"></line><line x1="14.4" y1="285.0" x2="21.4" y2="285.4" stroke-width="0.7"></line><line x1="15.6" y1="270.1" x2="22.5" y2="270.8" stroke-width="0.7"></line><line x1="17.5" y1="255.3" x2="24.4" y2="256.4" stroke-width="0.7"></line><line x1="20.2" y1="240.5" x2="27.1" y2="242.0" stroke-width="0.7"></line><line x1="23.7" y1="226.0" x2="35.3" y2="229.1" stroke-width="0.7"></line><line x1="28.0" y1="211.6" x2="34.7" y2="213.8" stroke-width="0.7"></line><line x1="33.0" y1="197.5" x2="39.5" y2="200.0" stroke-width="0.7"></line><line x1="38.7" y1="183.7" x2="45.1" y2="186.5" stroke-width="0.7"></line><line x1="45.2" y1="170.2" x2="51.4" y2="173.3" stroke-width="0.7"></line><line x1="52.3" y1="157.0" x2="73.1" y2="169.0" stroke-width="1.6"></line><line x1="60.1" y1="144.2" x2="66.0" y2="148.0" stroke-width="0.7"></line><line x1="68.6" y1="131.9" x2="74.3" y2="136.0" stroke-width="0.7"></line><line x1="77.7" y1="120.0" x2="83.2" y2="124.4" stroke-width="0.7"></line><line x1="87.5" y1="108.6" x2="92.7" y2="113.3" stroke-width="0.7"></line><line x1="97.8" y1="97.8" x2="106.3" y2="106.3" stroke-width="0.7"></line><line x1="108.6" y1="87.5" x2="113.3" y2="92.7" stroke-width="0.7"></line><line x1="120.0" y1="77.7" x2="124.4" y2="83.2" stroke-width="0.7"></line><line x1="131.9" y1="68.6" x2="136.0" y2="74.3" stroke-width="0.7"></line><line x1="144.2" y1="60.1" x2="148.0" y2="66.0" stroke-width="0.7"></line><line x1="157.0" y1="52.3" x2="169.0" y2="73.1" stroke-width="1.6"></line><line x1="170.2" y1="45.2" x2="173.3" y2="51.4" stroke-width="0.7"></line><line x1="183.7" y1="38.7" x2="186.5" y2="45.1" stroke-width="0.7"></line><line x1="197.5" y1="33.0" x2="200.0" y2="39.5" stroke-width="0.7"></line><line x1="211.6" y1="28.0" x2="213.8" y2="34.7" stroke-width="0.7"></line><line x1="226.0" y1="23.7" x2="229.1" y2="35.3" stroke-width="0.7"></line><line x1="240.5" y1="20.2" x2="242.0" y2="27.1" stroke-width="0.7"></line><line x1="255.3" y1="17.5" x2="256.4" y2="24.4" stroke-width="0.7"></line><line x1="270.1" y1="15.6" x2="270.8" y2="22.5" stroke-width="0.7"></line><line x1="285.0" y1="14.4" x2="285.4" y2="21.4" stroke-width="0.7"></line></g>
+<circle cx="300" cy="300" r="236" stroke-width="0.5" opacity="0.6"></circle>
+</g>
+</svg>
+</div>
 <div class="wrap hero-in">
-<span class="eyebrow rule" data-hero-fade>Business systems. Automation. AI.</span>
-<h1 class="h1" data-h1><span class="l1"><span class="w"><span>Your</span></span> <span class="w"><span>business</span></span> <span class="w"><span>is</span></span> <span class="w"><span>leaking</span></span> <span class="w"><span>money.</span></span></span><span class="l2"><span class="w"><span class="chrome">We'll</span></span> <span class="w"><span class="chrome">find</span></span> <span class="w"><span class="chrome">where.</span></span> <span class="w"><span class="chrome">Then</span></span> <span class="w"><span class="chrome">we'll</span></span> <span class="w"><span class="chrome">fix</span></span> <span class="w"><span class="chrome">it.</span></span></span></h1>
+<div class="hero-eyebrow" data-hero-fade><span></span>Business systems. Automation. AI.</div>
+<h1 class="hero-h1" data-h1><span class="w"><span class="chrome">Your</span></span> <span class="w"><span class="chrome">business</span></span> <span class="w"><span class="chrome">is</span></span> <span class="w"><span class="chrome">leaking</span></span> <span class="w"><span class="chrome">money.</span></span> <span class="w"><span class="chrome">We'll</span></span> <span class="w"><span class="chrome">find</span></span> <span class="w"><span class="chrome">where.</span></span> <span class="w"><span class="chrome">Then</span></span> <span class="w"><span class="chrome">we'll</span></span> <span class="w"><span class="chrome serif">fix</span></span> <span class="w"><span class="chrome serif">it.</span></span></h1>
 <div class="hero-row">
-<p class="lede" data-hero-fade>Missed enquiries. Forgotten quotes. Repetitive administration. Disconnected systems. Assembly helps businesses recover lost revenue, eliminate unnecessary manual work and build smarter operations, without replacing everything they already use.</p>
-<div class="actions" data-hero-fade>
+<p class="hero-lede" data-hero-fade>Missed enquiries. Forgotten quotes. Repetitive administration. Disconnected systems. Assembly helps businesses recover lost revenue, eliminate unnecessary manual work and build smarter operations, without replacing everything they already use.</p>
+<div class="hero-cta" data-hero-fade>
+<div class="actions">
 <a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="hero_audit">Get my free business efficiency audit <span class="arr" aria-hidden="true">→</span></a>
 <a href="#solutions" class="btn btn-ghost" data-track="cta_click" data-track-label="hero_solutions">See what we can automate</a>
 </div>
+<span class="hero-tag">Practical solutions. Built around your business. Measured by results.</span>
 </div>
-<div class="flow" data-flow>
-<div class="flow-cap" data-hero-fade><span class="mono hero-tag">Practical solutions. Built around your business. Measured by results.</span></div>
-<svg class="flow-d" data-flow-svg="d" viewBox="0 0 1240 250" role="img" aria-label="Diagram: enquiries, calls, quotes, orders and invoices flow through Assembly into your CRM, accounting, inventory, team tasks and owner reports."></svg>
-<svg class="flow-m" data-flow-svg="m" viewBox="0 0 360 250" role="img" aria-label="Diagram: enquiries, calls, quotes and invoices flow through Assembly into your CRM, accounting, inventory and reports."></svg>
+</div>
+<div class="hero-foot">
+<div class="hero-rule" data-hero-rule></div>
+<div class="hero-index" data-hero-index>
+<a href="#solutions" class="lnk"><span>01</span><b>Recover lost sales</b></a>
+<a href="#solutions" class="lnk"><span>02</span><b>Cut repetitive admin</b></a>
+<a href="#solutions" class="lnk"><span>03</span><b>Connect your systems</b></a>
+<a href="#solutions" class="lnk"><span>04</span><b>See the whole business</b></a>
+</div>
 </div>
 </div>
 </section>
@@ -314,6 +312,25 @@
 <div class="marq-track" data-marquee aria-hidden="true">
 <div class="marq-set"><span>Built for</span><span>Automotive</span><i></i><span>Trades</span><i></i><span>Manufacturing</span><i></i><span>Distribution</span><i></i><span>Wholesale</span><i></i><span>Retail</span><i></i><span>Professional services</span><i></i></div>
 <div class="marq-set"><span>Built for</span><span>Automotive</span><i></i><span>Trades</span><i></i><span>Manufacturing</span><i></i><span>Distribution</span><i></i><span>Wholesale</span><i></i><span>Retail</span><i></i><span>Professional services</span><i></i></div>
+</div>
+</section>
+
+<!-- HOW IT WORKS: the chrome A assembles as the section scrolls -->
+<section id="how" data-a="asm" class="asm" aria-label="How it works">
+<div class="asm-glow" aria-hidden="true"></div>
+<div class="asm-stage" aria-hidden="true">
+<img class="asm-still" src="/assets/favicon.svg" alt="" width="360" height="360">
+<canvas data-a="asm-canvas" class="asm-canvas"></canvas>
+<div class="asm-floor"></div>
+</div>
+<div class="asm-copy">
+<div class="asm-meta"><span class="eyebrow">How it works</span><span class="asm-rail"><span data-a="asm-fill"></span></span><span class="mono asm-count" data-a="asm-count">01 / 04</span></div>
+<div data-a="asm-steps" class="asm-steps">
+<div class="asm-step"><span class="mono">Step 01</span><h2 class="asm-h">Discover.</h2><p>Complete the free efficiency audit and tell us how your business operates.</p></div>
+<div class="asm-step"><span class="mono">Step 02</span><h2 class="asm-h">Identify.</h2><p>We review your processes and prioritise opportunities by impact, cost and feasibility.</p></div>
+<div class="asm-step"><span class="mono">Step 03</span><h2 class="asm-h">Implement.</h2><p>We configure and test the agreed automations around your existing systems.</p></div>
+<div class="asm-step"><span class="mono">Step 04</span><h2 class="asm-h"><span class="chrome">Optimise.</span></h2><p>We monitor performance, resolve issues and refine workflows under an agreed support arrangement.</p><a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="how_audit">Find out what your business could automate <span class="arr" aria-hidden="true">→</span></a></div>
+</div>
 </div>
 </section>
 
@@ -341,61 +358,45 @@
 <div><span class="eyebrow">Solutions</span><h2 class="h2">What can we do for your business?</h2></div>
 <p class="lede">Six areas where we implement. Every engagement starts with discovery, so what we build depends on your processes, your systems and what they can connect to.</p>
 </div>
-<div class="sol" data-sol>
-<div class="sol-tabs" role="tablist" aria-label="Solutions">
-<button type="button" class="sol-tab" role="tab" id="t-sales" aria-controls="p-sales" aria-selected="true"><span class="n">01</span>Sales recovery<span class="a" aria-hidden="true">→</span></button>
-<button type="button" class="sol-tab" role="tab" id="t-recep" aria-controls="p-recep" aria-selected="false" tabindex="-1"><span class="n">02</span>AI reception &amp; customer care<span class="a" aria-hidden="true">→</span></button>
-<button type="button" class="sol-tab" role="tab" id="t-admin" aria-controls="p-admin" aria-selected="false" tabindex="-1"><span class="n">03</span>Administration automation<span class="a" aria-hidden="true">→</span></button>
-<button type="button" class="sol-tab" role="tab" id="t-conn" aria-controls="p-conn" aria-selected="false" tabindex="-1"><span class="n">04</span>Connected business systems<span class="a" aria-hidden="true">→</span></button>
-<button type="button" class="sol-tab" role="tab" id="t-aie" aria-controls="p-aie" aria-selected="false" tabindex="-1"><span class="n">05</span>AI employees<span class="a" aria-hidden="true">→</span></button>
-<button type="button" class="sol-tab" role="tab" id="t-mgmt" aria-controls="p-mgmt" aria-selected="false" tabindex="-1"><span class="n">06</span>Management intelligence<span class="a" aria-hidden="true">→</span></button>
+<div class="caps" data-wipe>
+<a href="/audit?service=sales-recovery" class="cap" data-track="cta_click" data-track-label="solution_sales-recovery" aria-label="Sales recovery: include this in my free audit">
+<span class="cap-n">01</span>
+<span class="cap-t">Sales recovery</span>
+<span class="cap-d"><span>Quote follow-ups, lead qualification, abandoned cart and customer reactivation workflows.</span><b>Recover opportunities already in your pipeline.</b><small><i class="serif">For example,</i> quotes with no reply after a set number of days are flagged, and the customer gets a personal follow-up asking whether they'd like to book.</small></span>
+<span class="cap-arr" aria-hidden="true">→</span>
+</a>
+<a href="/audit?service=ai-reception" class="cap" data-track="cta_click" data-track-label="solution_ai-reception" aria-label="AI reception and customer care: include this in my free audit">
+<span class="cap-n">02</span>
+<span class="cap-t">AI reception &amp; customer care</span>
+<span class="cap-d"><span>Website assistants, missed-call SMS, enquiry routing and appointment booking.</span><b>Respond faster and capture more enquiries.</b><small><i class="serif">For example,</i> a call goes unanswered while your team is on the tools. The caller gets a text straight away, and the enquiry lands with the right person.</small></span>
+<span class="cap-arr" aria-hidden="true">→</span>
+</a>
+<a href="/audit?service=admin-automation" class="cap" data-track="cta_click" data-track-label="solution_admin-automation" aria-label="Administration automation: include this in my free audit">
+<span class="cap-n">03</span>
+<span class="cap-t">Administration automation</span>
+<span class="cap-d"><span>Email classification, document generation, invoice extraction and task allocation.</span><b>Reduce repetitive manual work.</b><small><i class="serif">For example,</i> supplier invoices arriving by email are read, matched to the right purchase order and queued for approval, instead of keyed in by hand.</small></span>
+<span class="cap-arr" aria-hidden="true">→</span>
+</a>
+<a href="/audit?service=connected-systems" class="cap" data-track="cta_click" data-track-label="solution_connected-systems" aria-label="Connected business systems: include this in my free audit">
+<span class="cap-n">04</span>
+<span class="cap-t">Connected business systems</span>
+<span class="cap-d"><span>Integrations between accounting, CRM, ecommerce, inventory and other supported applications.</span><b>Reduce double handling.</b><small><i class="serif">For example,</i> an online order creates the customer record, updates stock and raises the invoice in your accounting system, without anyone re-typing it.</small></span>
+<span class="cap-arr" aria-hidden="true">→</span>
+</a>
+<a href="/audit?service=ai-employees" class="cap" data-track="cta_click" data-track-label="solution_ai-employees" aria-label="AI employees: include this in my free audit">
+<span class="cap-n">05</span>
+<span class="cap-t">AI employees</span>
+<span class="cap-d"><span>Role-specific assistants for sales, purchasing, customer support and internal knowledge, with agreed permissions and escalation to your staff.</span><b>Increase team capacity.</b><small><i class="serif">For example,</i> a purchasing assistant answers "when is this due in?" from your supplier data, and hands anything it isn't sure about to a person.</small></span>
+<span class="cap-arr" aria-hidden="true">→</span>
+</a>
+<a href="/audit?service=management-intelligence" class="cap" data-track="cta_click" data-track-label="solution_management-intelligence" aria-label="Management intelligence: include this in my free audit">
+<span class="cap-n">06</span>
+<span class="cap-t">Management intelligence</span>
+<span class="cap-d"><span>Automated daily reports, KPI summaries and exception alerts.</span><b>Give owners better visibility.</b><small><i class="serif">For example,</i> each morning the owner receives a one-page summary of sales, open quotes and overdue jobs, with an alert when something falls outside its normal range.</small></span>
+<span class="cap-arr" aria-hidden="true">→</span>
+</a>
 </div>
-<div class="sol-panels">
-<article class="sol-panel on" role="tabpanel" id="p-sales" aria-labelledby="t-sales">
-<div class="sol-top"><span class="mono">01 / 06</span><span class="mono">Revenue</span></div>
-<h3>Sales recovery</h3>
-<dl class="sol-dl"><div><dt>What we implement</dt><dd>Quote follow-ups, lead qualification, abandoned cart and customer reactivation workflows.</dd></div><div><dt>The outcome</dt><dd>Recover opportunities already in your pipeline.</dd></div></dl>
-<div class="sol-ex"><span class="mono">For example</span><p>Quotes with no reply after a set number of days are flagged, and the customer gets a personal follow-up asking whether they'd like to book or have questions answered.</p></div>
-<a class="tlink" href="/audit?service=sales-recovery" data-track="cta_click" data-track-label="solution_sales-recovery">Include this in my free audit →</a>
-</article>
-<article class="sol-panel" role="tabpanel" id="p-recep" aria-labelledby="t-recep">
-<div class="sol-top"><span class="mono">02 / 06</span><span class="mono">Response</span></div>
-<h3>AI reception and customer care</h3>
-<dl class="sol-dl"><div><dt>What we implement</dt><dd>Website assistants, missed-call SMS, enquiry routing and appointment booking.</dd></div><div><dt>The outcome</dt><dd>Respond faster and capture more enquiries.</dd></div></dl>
-<div class="sol-ex"><span class="mono">For example</span><p>A call goes unanswered while your team is on the tools. The caller gets a text straight away, replies with the job details, and the enquiry lands with the right person.</p></div>
-<a class="tlink" href="/audit?service=ai-reception" data-track="cta_click" data-track-label="solution_ai-reception">Include this in my free audit →</a>
-</article>
-<article class="sol-panel" role="tabpanel" id="p-admin" aria-labelledby="t-admin">
-<div class="sol-top"><span class="mono">03 / 06</span><span class="mono">Time</span></div>
-<h3>Administration automation</h3>
-<dl class="sol-dl"><div><dt>What we implement</dt><dd>Email classification, document generation, invoice extraction and task allocation.</dd></div><div><dt>The outcome</dt><dd>Reduce repetitive manual work.</dd></div></dl>
-<div class="sol-ex"><span class="mono">For example</span><p>Supplier invoices arriving by email are read, matched to the right purchase order and queued for approval, instead of being keyed in by hand.</p></div>
-<a class="tlink" href="/audit?service=admin-automation" data-track="cta_click" data-track-label="solution_admin-automation">Include this in my free audit →</a>
-</article>
-<article class="sol-panel" role="tabpanel" id="p-conn" aria-labelledby="t-conn">
-<div class="sol-top"><span class="mono">04 / 06</span><span class="mono">Integration</span></div>
-<h3>Connected business systems</h3>
-<dl class="sol-dl"><div><dt>What we implement</dt><dd>Integrations between accounting, CRM, ecommerce, inventory and other supported applications.</dd></div><div><dt>The outcome</dt><dd>Reduce double handling.</dd></div></dl>
-<div class="sol-ex"><span class="mono">For example</span><p>An online order creates the customer record, updates stock and raises the invoice in your accounting system, without anyone re-typing it.</p></div>
-<a class="tlink" href="/audit?service=connected-systems" data-track="cta_click" data-track-label="solution_connected-systems">Include this in my free audit →</a>
-</article>
-<article class="sol-panel" role="tabpanel" id="p-aie" aria-labelledby="t-aie">
-<div class="sol-top"><span class="mono">05 / 06</span><span class="mono">Capacity</span></div>
-<h3>AI employees</h3>
-<dl class="sol-dl"><div><dt>What we implement</dt><dd>Role-specific assistants for sales, purchasing, customer support and internal knowledge, with agreed permissions and escalation to your staff.</dd></div><div><dt>The outcome</dt><dd>Increase team capacity.</dd></div></dl>
-<div class="sol-ex"><span class="mono">For example</span><p>A purchasing assistant answers "when is this due in?" from your supplier data, and hands anything it isn't sure about to a person.</p></div>
-<a class="tlink" href="/audit?service=ai-employees" data-track="cta_click" data-track-label="solution_ai-employees">Include this in my free audit →</a>
-</article>
-<article class="sol-panel" role="tabpanel" id="p-mgmt" aria-labelledby="t-mgmt">
-<div class="sol-top"><span class="mono">06 / 06</span><span class="mono">Visibility</span></div>
-<h3>Management intelligence</h3>
-<dl class="sol-dl"><div><dt>What we implement</dt><dd>Automated daily reports, KPI summaries and exception alerts.</dd></div><div><dt>The outcome</dt><dd>Give owners better visibility.</dd></div></dl>
-<div class="sol-ex"><span class="mono">For example</span><p>Each morning the owner receives a one-page summary of sales, open quotes and overdue jobs, plus an alert when something falls outside its normal range.</p></div>
-<a class="tlink" href="/audit?service=management-intelligence" data-track="cta_click" data-track-label="solution_management-intelligence">Include this in my free audit →</a>
-</article>
-<p class="sol-note">These are capabilities we implement, not off-the-shelf features. What's possible for your business depends on discovery and on what your existing systems can connect to.</p>
-</div>
-</div>
+<p class="sol-note">These are capabilities we implement, not off-the-shelf features. What's possible for your business depends on discovery and on what your existing systems can connect to. Choose any row to include it in your free audit.</p>
 </div>
 </section>
 
@@ -420,34 +421,15 @@
 </div>
 <div class="ex-wrap" style="margin-top:80px">
 <div class="ex-track" data-ex-track>
-<article class="ex"><div class="ex-top"><span class="mono">Example 01</span><span class="ex-tag">Illustrative</span></div><h3>A workshop sends 80 quotes a month.</h3>
+<article class="ex"><span class="mono">Example 01 · Illustrative</span><h3>A workshop sends 80 quotes a month.</h3>
 <ol class="ex-steps"><li><b>The situation</b><span>Follow-up depends on who remembers, so quotes go quiet.</span></li><li><b>The workflow</b><span>An automated follow-up identifies unanswered quotes and prompts each customer to book or ask for help.</span></li><li><b>The result</b><span>Every quote gets a follow-up, and staff step in when a customer replies.</span></li></ol></article>
-<article class="ex"><div class="ex-top"><span class="mono">Example 02</span><span class="ex-tag">Illustrative</span></div><h3>A distributor receives orders by email.</h3>
+<article class="ex"><span class="mono">Example 02 · Illustrative</span><h3>A distributor receives orders by email.</h3>
 <ol class="ex-steps"><li><b>The situation</b><span>Orders arrive in every format, and each one is re-keyed by hand.</span></li><li><b>The workflow</b><span>Automation extracts the order details, validates product references and prepares a draft order.</span></li><li><b>The result</b><span>Staff review and approve instead of retyping.</span></li></ol></article>
-<article class="ex"><div class="ex-top"><span class="mono">Example 03</span><span class="ex-tag">Illustrative</span></div><h3>A trade business misses calls on site.</h3>
+<article class="ex"><span class="mono">Example 03 · Illustrative</span><h3>A trade business misses calls on site.</h3>
 <ol class="ex-steps"><li><b>The situation</b><span>The phone rings while everyone is on the tools.</span></li><li><b>The workflow</b><span>A missed-call workflow sends a text, captures the job details and routes the enquiry to the right person.</span></li><li><b>The result</b><span>The enquiry is captured while the customer is still looking for someone to call.</span></li></ol></article>
-<article class="ex"><div class="ex-top"><span class="mono">Example 04</span><span class="ex-tag">Illustrative</span></div><h3>An owner spends Monday mornings on reports.</h3>
+<article class="ex"><span class="mono">Example 04 · Illustrative</span><h3>An owner spends Monday mornings on reports.</h3>
 <ol class="ex-steps"><li><b>The situation</b><span>Numbers are pulled from three systems into one spreadsheet, every week.</span></li><li><b>The workflow</b><span>A scheduled workflow prepares a management summary from connected systems.</span></li><li><b>The result</b><span>The summary is waiting before the week starts.</span></li></ol></article>
 <div class="ex-end"><h3 class="h3">What would this look like in your business?</h3><a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="examples_audit">Get my free audit <span class="arr" aria-hidden="true">→</span></a></div>
-</div>
-</div>
-</section>
-
-<!-- HOW IT WORKS: the chrome A assembles as the section scrolls -->
-<section id="how" data-a="asm" class="asm" aria-label="How it works">
-<div class="asm-glow" aria-hidden="true"></div>
-<div class="asm-stage" aria-hidden="true">
-<img class="asm-still" src="/assets/favicon.svg" alt="" width="360" height="360">
-<canvas data-a="asm-canvas" class="asm-canvas"></canvas>
-<div class="asm-floor"></div>
-</div>
-<div class="asm-copy">
-<div class="asm-meta"><span class="eyebrow">How it works</span><span class="asm-rail"><span data-a="asm-fill"></span></span><span class="mono asm-count" data-a="asm-count">01 / 04</span></div>
-<div data-a="asm-steps" class="asm-steps">
-<div class="asm-step"><span class="mono">Step 01</span><h2 class="asm-h">Discover.</h2><p>Complete the free efficiency audit and tell us how your business operates.</p></div>
-<div class="asm-step"><span class="mono">Step 02</span><h2 class="asm-h">Identify.</h2><p>We review your processes and prioritise opportunities by impact, cost and feasibility.</p></div>
-<div class="asm-step"><span class="mono">Step 03</span><h2 class="asm-h">Implement.</h2><p>We configure and test the agreed automations around your existing systems.</p></div>
-<div class="asm-step"><span class="mono">Step 04</span><h2 class="asm-h"><span class="chrome">Optimise.</span></h2><p>We monitor performance, resolve issues and refine workflows under an agreed support arrangement.</p><a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="how_audit">Find out what your business could automate <span class="arr" aria-hidden="true">→</span></a></div>
 </div>
 </div>
 </section>
@@ -548,7 +530,7 @@
 <div class="wrap btk">
 <div class="btk-copy" data-stagger>
 <div class="btk-name"><span class="eyebrow">BuildTrack Pro</span><span class="mono">Our own platform</span></div>
-<h2 class="h2">Built for businesses <span class="chrome">that build.</span></h2>
+<h2 class="h2">Built for businesses that <span class="chrome serif">build.</span></h2>
 <p class="body" style="font-size:18px;color:#D2D2D8">For automotive workshops, vehicle builders, manufacturers and distributors that need more than individual automations, BuildTrack Pro brings CRM, quoting, workshop management, inventory, purchasing, invoicing and more into one connected operating platform.</p>
 <ul class="chips"><li>CRM</li><li>Quoting</li><li>Workshop</li><li>Inventory</li><li>Purchasing</li><li>Invoicing</li></ul>
 <p class="body" style="font-size:14.5px;color:var(--dim)">We'll only recommend it where it suits what your business needs.</p>
@@ -650,7 +632,7 @@
 <div class="sh" aria-hidden="true"></div>
 <div class="wrap fin-in">
 <span class="eyebrow rule" data-reveal>Free business efficiency audit</span>
-<h2 class="h2" data-reveal><span class="chrome">Stop paying people to do work your systems could handle.</span></h2>
+<h2 class="h2" data-reveal><span class="chrome">Stop paying people to do work your systems could <span class="serif">handle.</span></span></h2>
 <p class="lede" data-reveal>Find out where your business could recover time, improve sales and operate more efficiently.</p>
 <div class="actions" data-reveal><a href="/audit" class="btn btn-solid" data-track="cta_click" data-track-label="final_audit">Get my free business efficiency audit <span class="arr" aria-hidden="true">→</span></a></div>
 <div class="contact" data-stagger>
