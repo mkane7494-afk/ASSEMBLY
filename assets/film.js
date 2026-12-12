@@ -23,24 +23,30 @@
     }
     function draw(force) {
       var a = ch[state.i]; if (!a) return;
-      var ka = nearest(a, Math.round(state.t * (a.n - 1))), kb = -1, b = null;
+      // between two source frames the picture is a blend of both, so motion stays continuous at any scroll speed
+      var pos = state.t * (a.n - 1), k0 = Math.floor(pos), fr = Math.round((pos - k0) * 16) / 16, k1 = Math.min(a.n - 1, k0 + 1);
+      var exact = a.ok[k0] && a.ok[k1], ka = exact ? k0 : nearest(a, Math.round(pos)), kb = -1, b = null;
+      if (!exact) fr = 0;
       if (state.mix > 0.004 && ch[state.j]) { b = ch[state.j]; kb = nearest(b, 0); }
-      var key = state.i + ':' + ka + ':' + state.j + ':' + kb + ':' + (kb < 0 ? 0 : state.mix.toFixed(3));
+      var key = state.i + ':' + ka + ':' + fr + ':' + state.j + ':' + kb + ':' + (kb < 0 ? 0 : state.mix.toFixed(3));
       if (ka < 0 || (key === last && !force)) return; last = key;
       cover(a.imgs[ka], 1);
+      if (fr > 0) cover(a.imgs[k1], fr);
       if (kb >= 0) cover(b.imgs[kb], Math.min(1, state.mix));
       ctx.globalAlpha = 1;
     }
     function load(c) {
       if (c.started) return; c.started = true;
       var order = [0], seen = { 0: 1 };
-      for (var step = 8; step >= 1; step = Math.floor(step / 2)) for (var k = 0; k < c.n; k += step) if (!seen[k]) { seen[k] = 1; order.push(k); }
+      for (var step = 16; step >= 1; step = Math.floor(step / 2)) for (var k = 0; k < c.n; k += step) if (!seen[k]) { seen[k] = 1; order.push(k); }
       var at = 0, live = 0;
       var pump = function () {
-        while (live < 4 && at < order.length) {
+        while (live < 6 && at < order.length) {
           (function (k) {
             live++; var im = new Image(); im.decoding = 'async';
-            im.onload = function () { c.ok[k] = true; live--; draw(true); pump(); };
+            var done = function () { c.ok[k] = true; live--; draw(true); pump(); };
+            // decode off the main thread before the frame is used, so drawing it never stalls a scroll
+            im.onload = function () { if (im.decode) im.decode().then(done, done); else done(); };
             im.onerror = function () { live--; pump(); };
             im.src = src(c, k); c.imgs[k] = im;
           })(order[at++]);
@@ -49,7 +55,7 @@
       pump();
     }
     function size() {
-      var r = canvas.getBoundingClientRect(), dpr = Math.min(w.devicePixelRatio || 1, 2);
+      var r = canvas.getBoundingClientRect(), dpr = Math.min(w.devicePixelRatio || 1, portrait ? 1.5 : 1.25);
       var cw = Math.round(r.width * dpr), chh = Math.round(r.height * dpr);
       if (!cw || !chh || (canvas.width === cw && canvas.height === chh)) return;
       canvas.width = cw; canvas.height = chh; draw(true);

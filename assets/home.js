@@ -76,8 +76,8 @@ var setH = function () { filmEl.style.height = Math.round((FT + 1) * vhNow) + 'p
 setH();
 on(window, 'resize', function () { if (window.innerWidth === wNow) return; wNow = window.innerWidth; vhNow = window.innerHeight; setH(); ST.refresh(); });
 film = window.AssemblyFilm.create(one('[data-film-canvas]', filmEl), [
-  { base: '/assets/seq/arrival', frames: 80 }, { base: '/assets/seq/desk', frames: 80 }, { base: '/assets/seq/doors', frames: 80 },
-  { base: '/assets/seq/walk', frames: 80 }, { base: '/assets/seq/calm', frames: 80 }]);
+  { base: '/assets/seq/arrival', frames: 160 }, { base: '/assets/seq/desk', frames: 160 }, { base: '/assets/seq/doors', frames: 160 },
+  { base: '/assets/seq/walk', frames: 160 }, { base: '/assets/seq/calm', frames: 160 }]);
 film.preload(1);
 var fState = { u: 0, intro: 0 }, BL = 0.16;
 var filmPaint = function () {
@@ -143,7 +143,7 @@ if (mq) {
     if (b !== wi) { wi = b; wN.textContent = '0' + (b + 1) + ' / 07'; ticks.forEach(function (t, k) { t.classList.toggle('on', k === b); }); }
     if (wFill) wFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (u - W0) / (W1 - W0))).toFixed(3) + ')';
   };
-  var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: sync, scrollTrigger: { trigger: filmEl, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
+  var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: sync, scrollTrigger: { trigger: filmEl, start: 'top top', end: 'bottom bottom', scrub: 0.9 } });
   tl.to(fState, { u: FT, duration: FT }, 0).to({}, { duration: 1 }, FT);          // the last screen scrolls away with the film held
   // hero copy leaves as she reaches the desk
   tl.to(inner(hero), { opacity: 0, y: -50, duration: 0.3 }, 0.32);
