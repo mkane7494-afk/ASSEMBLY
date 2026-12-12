@@ -7,27 +7,21 @@ var start = motion && loader && !window.__asmVeiled && document.documentElement.
 window.__asmStart = start;
 if (loader && !start) loader.style.display = 'none';
 
-// ---------------------------------------------------------------- Hero film (only if /assets/hero-bezel.mp4 has been added)
+// ---------------------------------------------------------------- Hero film
+// The video is in the page markup (autoplay muted loop playsinline), which iOS Safari honours far more reliably
+// than a script-created video. Its poster shows straight away; if the phone blocks autoplay (Low Power Mode),
+// the first tap starts it. The drawn bezel steps aside while the film is showing.
 (function heroFilm() {
-  var hero = one('#top'); if (!hero || A.reduce || !window.fetch) return;
-  var conn = navigator.connection; if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
-  fetch('/assets/hero-bezel.mp4', { method: 'HEAD' }).then(function (r) {
-    if (!r.ok || !/video/.test(r.headers.get('content-type') || '')) return;
-    var wrap = document.createElement('div'); wrap.className = 'hero-film'; wrap.setAttribute('aria-hidden', 'true');
-    var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto';
-    v.poster = '/assets/hero-bezel-poster.jpg'; v.src = '/assets/hero-bezel.mp4'; wrap.appendChild(v); hero.insertBefore(wrap, hero.firstChild);
-    // iOS Safari only loads video data once play() is called, and Low Power Mode blocks autoplay entirely:
-    // start playback straight away, and reveal the poster frame regardless so the hero never looks empty.
-    v.autoplay = true; v.setAttribute('autoplay', '');
-    var shown = false, show = function () { if (shown) return; shown = true; wrap.classList.add('on'); hero.classList.add('has-film'); };
-    v.addEventListener('playing', show, { once: true });
-    v.addEventListener('loadeddata', show, { once: true });
-    setTimeout(show, 1600);
-    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-    go();
-    ['touchstart', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (v.paused) go(); }, { once: true, passive: true }); });
-    if (motion) g.to(v, { yPercent: 12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
-  }).catch(function () {});
+  var hero = one('#top'), wrap = one('[data-hero-film]'); if (!hero || !wrap) return;
+  var v = wrap.querySelector('video');
+  if (A.reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+  var conn = navigator.connection; if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) { v.removeAttribute('autoplay'); v.preload = 'none'; }
+  v.muted = true; v.defaultMuted = true;
+  wrap.classList.add('on'); hero.classList.add('has-film');
+  var go = function () { if (!v.paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  go();
+  ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, go, { once: true, passive: true }); });
+  if (motion) g.to(v, { yPercent: 8, scale: 1.06, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
 })();
 
 // ---------------------------------------------------------------- ROI calculator (works with or without motion)
