@@ -16,7 +16,16 @@ if (loader && !start) loader.style.display = 'none';
     var wrap = document.createElement('div'); wrap.className = 'hero-film'; wrap.setAttribute('aria-hidden', 'true');
     var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto';
     v.poster = '/assets/hero-bezel-poster.jpg'; v.src = '/assets/hero-bezel.mp4'; wrap.appendChild(v); hero.insertBefore(wrap, hero.firstChild);
-    v.addEventListener('canplay', function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); wrap.classList.add('on'); hero.classList.add('has-film'); }, { once: true });
+    // iOS Safari only loads video data once play() is called, and Low Power Mode blocks autoplay entirely:
+    // start playback straight away, and reveal the poster frame regardless so the hero never looks empty.
+    v.autoplay = true; v.setAttribute('autoplay', '');
+    var shown = false, show = function () { if (shown) return; shown = true; wrap.classList.add('on'); hero.classList.add('has-film'); };
+    v.addEventListener('playing', show, { once: true });
+    v.addEventListener('loadeddata', show, { once: true });
+    setTimeout(show, 1600);
+    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    go();
+    ['touchstart', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (v.paused) go(); }, { once: true, passive: true }); });
     if (motion) g.to(v, { yPercent: 12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
   }).catch(function () {});
 })();
