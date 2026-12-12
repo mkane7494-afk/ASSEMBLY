@@ -1,0 +1,67 @@
+{
+  "_comment": "Launch pricing in AUD. Edit here, then run: node scripts/render-pricing.mjs. Confirm GST treatment before publishing and set gstNote (e.g. 'Prices exclude GST.').",
+  "currency": "AUD",
+  "gstNote": "",
+  "packages": [
+    {
+      "id": "audit",
+      "name": "Free Business Efficiency Audit",
+      "price": "Free",
+      "unit": "",
+      "summary": "Initial assessment and identification of opportunities.",
+      "includes": ["A short questionnaire about how your business runs", "Review of your responses by our team", "The opportunities we see, and where we'd start"],
+      "cta": { "label": "Start the audit", "href": "/audit" },
+      "featured": true
+    },
+    {
+      "id": "roadmap",
+      "name": "Automation Roadmap",
+      "price": "$499",
+      "unit": "",
+      "summary": "Detailed discovery, a prioritised workflow plan and an implementation proposal.",
+      "includes": ["Detailed discovery of your processes and systems", "Workflows prioritised by impact, cost and feasibility", "Implementation proposal with scope and costs", "Fee credited toward agreed implementation"],
+      "cta": { "label": "Ask about a roadmap", "href": "/audit?service=roadmap" }
+    },
+    {
+      "id": "individual",
+      "name": "Individual Automation",
+      "price": "From $499",
+      "unit": "",
+      "summary": "One defined workflow, configured, tested and handed over.",
+      "includes": ["One defined workflow", "Configuration around your existing systems", "Testing before go-live", "Handover to your team"],
+      "cta": { "label": "Discuss a workflow", "href": "/audit?service=individual" }
+    },
+    {
+      "id": "ai-employee",
+      "name": "AI Employee",
+      "price": "From $999",
+      "unit": "",
+      "summary": "One role-specific assistant with agreed knowledge, permissions and escalation rules.",
+      "includes": ["One role: sales, purchasing, support or internal knowledge", "Agreed knowledge sources", "Agreed permissions", "Escalation rules to your staff"],
+      "cta": { "label": "Discuss an assistant", "href": "/audit?service=ai-employees" }
+    },
+    {
+      "id": "package",
+      "name": "Business Automation Package",
+      "price": "From $2,999",
+      "unit": "",
+      "summary": "Multiple agreed workflows and integrations, delivered as one project.",
+      "includes": ["Multiple agreed workflows", "Integrations between your systems", "Phased testing and go-live", "Handover to your team"],
+      "cta": { "label": "Plan a package", "href": "/audit?service=package" }
+    },
+    {
+      "id": "managed",
+      "name": "Managed Automation",
+      "price": "$199–$999",
+      "unit": "/month",
+      "summary": "Monitoring, maintenance and agreed ongoing support.",
+      "includes": ["Monitoring of your live workflows", "Maintenance and issue resolution", "Refinements under an agreed support arrangement"],
+      "cta": { "label": "Ask about support", "href": "/audit?service=managed" }
+    }
+  ],
+  "terms": [
+    "Third-party software, usage charges and custom development may be additional.",
+    "Scope and costs are confirmed in writing before any work begins.",
+    "Support is provided under an agreed arrangement. We don't offer unlimited support."
+  ]
+}

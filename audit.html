@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Business Efficiency Audit | Assembly Business Systems</title>
+<meta name="description" content="Tell us how your business runs. We'll review your responses and identify where automation could make the biggest difference. Free, no obligation.">
+<link rel="canonical" href="https://assemblysystems.com.au/audit">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Assembly Business Systems Co">
+<meta property="og:title" content="Free Business Efficiency Audit | Assembly">
+<meta property="og:description" content="Find out where your business could recover time, improve sales and operate more efficiently.">
+<meta property="og:url" content="https://assemblysystems.com.au/audit">
+<meta property="og:image" content="https://assemblysystems.com.au/og.jpg">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700&amp;family=Inter+Tight:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:radial-gradient(ellipse 50% 40% at 20% 0%,rgba(232,235,240,.06) 0%,rgba(10,10,11,0) 70%),var(--bg)}
+.au{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px 96px;align-items:start;padding-top:140px;padding-bottom:140px}
+.au-side{position:sticky;top:112px;display:flex;flex-direction:column;gap:30px}
+.au-side h1{font-size:clamp(34px,4.2vw,62px);line-height:1.02;letter-spacing:-.04em}
+.au-stage{position:relative;height:300px;margin:-10px 0 -20px;display:none}
+.au-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.au-gl .au-stage{display:block}
+.au-next{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.au-next li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line2);font-size:15px;line-height:1.6;color:#D2D2D8}
+.au-next li span{font-family:var(--mono);font-size:11px;color:var(--dim);padding-top:3px}
+.au-safe{margin:0;padding:16px 18px;border-left:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.025);font-size:14px;line-height:1.65;color:var(--mut)}
+.card{border:1px solid var(--line2);background:linear-gradient(165deg,#131315 0%,#0B0B0D 70%);padding:44px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:40px}
+.steps li{list-style:none;display:flex;flex-direction:column;gap:10px;font-family:var(--wide);font-stretch:125%;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);transition:color .5s}
+.steps li i{display:block;height:2px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.steps li i::after{content:"";position:absolute;inset:0;background:var(--tx);transform:scaleX(0);transform-origin:left center;transition:transform .7s var(--ease)}
+.steps li.done,.steps li.cur{color:var(--tx)}
+.steps li.done i::after,.steps li.cur i::after{transform:scaleX(1)}
+.steps ol{display:contents}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0;font-family:var(--wide);font-stretch:125%;font-weight:500;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.035em;line-height:1.1}
+.step{display:flex;flex-direction:column;gap:30px}
+.step[hidden]{display:none}
+.step-sub{margin:12px 0 -4px;font-size:15.5px;line-height:1.65;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px 28px}
+.err{display:none;font-size:13px;color:#E0B4B4;margin-top:2px}
+.lbl.bad .fld{border-bottom-color:#C98989}
+.lbl.bad .err,.group.bad .err{display:block}
+.group{display:flex;flex-direction:column;gap:14px;border:0;margin:0;padding:0}
+.group>legend,.group>.glab{font-family:var(--wide);font-stretch:125%;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line3);border-radius:999px;font-size:14.5px;color:#C8C8CE;cursor:pointer;transition:border-color .3s,color .3s,background-color .3s}
+.opt span::before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.45);transition:background-color .3s,border-color .3s,box-shadow .3s}
+.opt input[type=checkbox]+span::before{border-radius:2px}
+.opt input:checked+span{border-color:var(--tx);color:var(--tx);background:rgba(255,255,255,.04)}
+.opt input:checked+span::before{background:var(--tx);border-color:var(--tx);box-shadow:inset 0 0 0 2px #0B0B0D}
+.opt input:focus-visible+span{outline:1px solid var(--tx);outline-offset:3px}
+.consent{display:grid;grid-template-columns:22px 1fr;gap:14px;align-items:start;font-size:14.5px;line-height:1.6;color:#C8C8CE;cursor:pointer}
+.consent input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:2px 0 0;border:1px solid rgba(255,255,255,.45);border-radius:2px;background:transparent;cursor:pointer;display:grid;place-items:center}
+.consent input:checked{background:var(--tx);border-color:var(--tx);box-shadow:inset 0 0 0 3px #0B0B0D}
+.consent.bad input{border-color:#C98989}
+.consent .err{grid-column:2}
+.roi-box{border:1px solid var(--line2);padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.roi-box dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px}
+.roi-box dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.roi-box dd{margin:4px 0 0;font-family:var(--wide);font-stretch:125%;font-size:15px;font-weight:500}
+.pkg-note{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line2);font-size:14.5px;color:#D2D2D8}
+.pkg-note button{all:unset;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pkg-note button:hover{color:var(--tx)}
+.nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line2)}
+.back{all:unset;cursor:pointer;font-family:var(--wide);font-stretch:125%;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:8px 0}
+.back:hover{color:var(--tx)}.back[hidden]{display:none}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.status{margin:20px 0 0;font-size:14.5px;line-height:1.65;color:#E0B4B4}
+.status:empty{display:none}
+.status a{color:var(--tx)}
+.done-view{display:flex;flex-direction:column;gap:26px}
+.done-view[hidden]{display:none}
+.done-mark{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center}
+.done-mark svg{width:22px;height:22px}
+.spin{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(10,10,11,.25);border-top-color:#0A0A0B;animation:sp .8s linear infinite;display:none}
+.busy .spin{display:inline-block}.busy .arr{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:980px){.au{grid-template-columns:1fr;padding-top:120px;gap:40px}.au-side{position:static}.au-stage{display:none!important}.au-hide-m{display:none}}
+@media (max-width:600px){.card{padding:28px 20px}.grid2{grid-template-columns:1fr}.steps{margin-bottom:30px}.steps li{font-size:0;gap:0}.steps li i{height:3px}.roi-box dl{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="nav-static">
+<a class="skip" href="#audit-form">Skip to the form</a>
+<header class="nav" data-nav>
+<nav class="nav-in" aria-label="Main">
+<a class="nav-logo" href="/" aria-label="Assembly Business Systems home"><img src="/assets/assembly-nav-white.svg" alt=""></a>
+<div class="nav-links">
+<a href="/#solutions" class="lnk">Solutions</a>
+<a href="/#how" class="lnk">How it works</a>
+<a href="/#roi" class="lnk">ROI calculator</a>
+<a href="/pricing" class="lnk">Pricing</a>
+<a href="https://buildtrackpro.au" class="lnk" data-track="buildtrack_referral" data-track-label="audit_nav">BuildTrack Pro ↗</a>
+</div>
+<button type="button" class="nav-menu" data-menu-open aria-label="Open menu">Menu <i aria-hidden="true"></i></button>
+</nav>
+</header>
+<div class="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+<div class="menu-top"><img src="/assets/assembly-nav-white.svg" alt=""><button type="button" class="menu-close" data-menu-close>Close</button></div>
+<div class="menu-links"><a href="/">Home</a><a href="/#solutions">Solutions</a><a href="/#how">How it works</a><a href="/#roi">ROI calculator</a><a href="/pricing">Pricing</a><a href="https://buildtrackpro.au">BuildTrack Pro ↗</a></div>
+<span class="mono menu-foot">Assembly Business Systems Co · Gold Coast, QLD</span>
+</div>
+
+<main class="wrap au" id="main">
+<aside class="au-side">
+<span class="eyebrow rule">Free business efficiency audit</span>
+<h1 class="h2">Tell us how your business runs. <span class="chrome">We'll show you where it leaks.</span></h1>
+<p class="lede au-hide-m" style="font-size:17px">Four short steps, about five minutes. There's no cost and no obligation.</p>
+<div class="au-stage" aria-hidden="true"><canvas data-au-canvas></canvas></div>
+<ol class="au-next au-hide-m">
+<li><span>01</span>We review your responses.</li>
+<li><span>02</span>We identify where automation could make the biggest difference.</li>
+<li><span>03</span>We get in touch to talk through what we found.</li>
+</ol>
+<p class="au-safe">Please don't include passwords, API keys or confidential customer records. We'll never ask for them here.</p>
+</aside>
+
+<section class="card" aria-labelledby="audit-title">
+<h2 id="audit-title" class="sr-only">Audit questionnaire</h2>
+<div data-form-view>
+<ol class="steps" aria-label="Progress"><li class="cur" data-dot><i></i>Business</li><li data-dot><i></i>Operations</li><li data-dot><i></i>Goals</li><li data-dot><i></i>Contact</li></ol>
+<p class="sr-only" aria-live="polite" data-step-announce>Step 1 of 4: Business</p>
+<form id="audit-form" novalidate data-audit>
+
+<fieldset class="step" data-step="1">
+<legend>Your business</legend>
+<p class="step-sub">The basics, so we understand who we're looking at.</p>
+<label class="lbl"><span>Business name</span><input class="fld" name="business_name" autocomplete="organization" required maxlength="160"><span class="err" id="e-business_name">Enter your business name.</span></label>
+<div class="grid2">
+<label class="lbl"><span>Industry</span><select class="fld" name="industry" required><option value="">Select</option><option>Automotive</option><option>Trades</option><option>Manufacturing</option><option>Distribution or wholesale</option><option>Retail or ecommerce</option><option>Professional services</option><option>Other</option></select><span class="err">Choose an industry.</span></label>
+<label class="lbl"><span>Employees</span><select class="fld" name="employee_count" required><option value="">Select</option><option>1 to 5</option><option>6 to 15</option><option>16 to 50</option><option>51 to 100</option><option>More than 100</option></select><span class="err">Choose a team size.</span></label>
+</div>
+<label class="lbl"><span>Website <span class="opt">Optional</span></span><input class="fld" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com.au" maxlength="200"><span class="err">That doesn't look like a web address.</span></label>
+</fieldset>
+
+<fieldset class="step" data-step="2" hidden>
+<legend>How it runs today</legend>
+<p class="step-sub">A sentence or two is plenty. Plain language is perfect.</p>
+<label class="lbl"><span>What software do you use? <span class="opt">Optional</span></span><input class="fld" name="software" placeholder="e.g. Xero, Shopify, a CRM, spreadsheets" maxlength="600"></label>
+<label class="lbl"><span>Your biggest operational challenges</span><textarea class="fld" name="challenges" required maxlength="2000" placeholder="Where does time or money get lost?"></textarea><span class="err">Tell us at least one challenge.</span></label>
+<label class="lbl"><span>Repetitive tasks your team does <span class="opt">Optional</span></span><textarea class="fld" name="repetitive_tasks" maxlength="2000" placeholder="e.g. re-keying orders, chasing quotes, building reports"></textarea></label>
+<div class="grid2">
+<label class="lbl"><span>Missed enquiries or quote follow-up</span><select class="fld" name="missed_enquiries" required><option value="">Select</option><option>Often a problem</option><option>Sometimes a problem</option><option>Rarely a problem</option><option>Not sure</option></select><span class="err">Choose an option.</span></label>
+<label class="lbl"><span>Team hours on admin each week</span><select class="fld" name="admin_time" required><option value="">Select</option><option>Under 5 hours</option><option>5 to 10 hours</option><option>10 to 20 hours</option><option>20 to 40 hours</option><option>More than 40 hours</option><option>Not sure</option></select><span class="err">Choose an estimate.</span></label>
+</div>
+</fieldset>
+
+<fieldset class="step" data-step="3" hidden>
+<legend>What you want to achieve</legend>
+<p class="step-sub">Choose as many as apply.</p>
+<fieldset class="group" data-group="goals"><legend>Goals</legend>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="goals" value="Increase sales"><span>Increase sales</span></label>
+<label class="opt"><input type="checkbox" name="goals" value="Reduce administration"><span>Reduce administration</span></label>
+<label class="opt"><input type="checkbox" name="goals" value="Connect systems"><span>Connect systems</span></label>
+<label class="opt"><input type="checkbox" name="goals" value="Improve reporting"><span>Improve reporting</span></label>
+<label class="opt"><input type="checkbox" name="goals" value="Increase capacity"><span>Increase capacity</span></label>
+</div><span class="err">Choose at least one goal.</span></fieldset>
+<fieldset class="group"><legend>Areas you're interested in <span class="opt" style="letter-spacing:.16em;color:var(--faint)">Optional</span></legend>
+<div class="opts" data-services>
+<label class="opt"><input type="checkbox" name="services" value="sales-recovery"><span>Sales recovery</span></label>
+<label class="opt"><input type="checkbox" name="services" value="ai-reception"><span>AI reception &amp; customer care</span></label>
+<label class="opt"><input type="checkbox" name="services" value="admin-automation"><span>Administration automation</span></label>
+<label class="opt"><input type="checkbox" name="services" value="connected-systems"><span>Connected systems</span></label>
+<label class="opt"><input type="checkbox" name="services" value="ai-employees"><span>AI employees</span></label>
+<label class="opt"><input type="checkbox" name="services" value="management-intelligence"><span>Management intelligence</span></label>
+</div></fieldset>
+<div class="pkg-note" data-pkg hidden><span>You asked about: <b data-pkg-name></b></span><button type="button" data-pkg-clear>Remove</button></div>
+<div class="roi-box" data-roi-box hidden>
+<span class="mono">Your ROI calculator figures</span>
+<dl data-roi-dl></dl>
+<label class="consent"><input type="checkbox" name="include_roi" value="yes" checked><span>Include these figures with my audit. They're estimates you entered, and we'll treat them that way.</span></label>
+</div>
+<label class="lbl"><span>Anything else? <span class="opt">Optional</span></span><textarea class="fld" name="goal_notes" maxlength="2000"></textarea></label>
+</fieldset>
+
+<fieldset class="step" data-step="4" hidden>
+<legend>Where should we send it?</legend>
+<p class="step-sub">We'll use these details to contact you about your audit.</p>
+<div class="grid2">
+<label class="lbl"><span>Your name</span><input class="fld" name="name" autocomplete="name" required maxlength="120"><span class="err">Enter your name.</span></label>
+<label class="lbl"><span>Phone <span class="opt">Optional</span></span><input class="fld" name="phone" type="tel" autocomplete="tel" maxlength="40"><span class="err">That doesn't look like a phone number.</span></label>
+</div>
+<label class="lbl"><span>Business email</span><input class="fld" name="email" type="email" autocomplete="email" required maxlength="200"><span class="err">Enter a valid email address.</span></label>
+<label class="consent" data-consent><input type="checkbox" name="consent_contact" value="yes" required><span>I agree to Assembly Business Systems contacting me about this audit. See our <a href="/privacy">privacy policy</a>.</span><span class="err">We need your permission to contact you about the audit.</span></label>
+<label class="consent"><input type="checkbox" name="consent_marketing" value="yes"><span>Also send me occasional insights and updates. Optional, and you can unsubscribe at any time.</span></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+</fieldset>
+
+<div class="nav-row">
+<button type="button" class="back" data-back hidden>← Back</button>
+<span></span>
+<button type="submit" class="btn btn-solid" data-next><span data-next-label>Continue</span> <span class="arr" aria-hidden="true">→</span><span class="spin" aria-hidden="true"></span></button>
+</div>
+<div class="status" role="alert" data-status></div>
+</form>
+</div>
+
+<div class="done-view" data-done-view hidden tabindex="-1">
+<div class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F2F2F4" stroke-width="1.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<span class="eyebrow">Audit received</span>
+<h2 class="h2" style="font-size:clamp(28px,3.2vw,46px)">Thanks for telling us about your business.</h2>
+<p class="lede">We'll review your responses and identify where automation could make the biggest difference. We'll be in touch at <b data-done-email style="color:var(--tx);font-weight:500"></b>.</p>
+<p class="mono" data-done-ref></p>
+<div class="actions"><a href="/" class="btn btn-ghost">Back to the site</a><a href="/pricing" class="btn btn-ghost">See pricing</a></div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap foot-top" style="padding-bottom:56px">
+<div class="foot-id"><b>Assembly Business Systems Co Pty Ltd</b><span>ABN 69 703 626 831 · Gold Coast, QLD · © 2026</span></div>
+<div class="foot-links"><a href="/" class="lnk">Home</a><a href="/pricing" class="lnk">Pricing</a><a href="/leadership" class="lnk">Leadership</a><a href="mailto:info@assemblysystems.com.au" class="lnk">info@assemblysystems.com.au</a><a href="/privacy" class="lnk">Privacy</a></div>
+</div>
+</footer>
+<script src="/assets/gsap.min.js"></script>
+<script src="/assets/roi.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/audit.js"></script>
+</body>
+</html>
