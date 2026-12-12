@@ -16,7 +16,7 @@ if (loader && !start) loader.style.display = 'none';
   var v = wrap.querySelector('video');
   if (A.reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
   var conn = navigator.connection; if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) { v.removeAttribute('autoplay'); v.preload = 'none'; }
-  v.muted = true; v.defaultMuted = true;
+  v.muted = true; v.defaultMuted = true; v.playbackRate = 0.8; v.addEventListener('play', function () { v.playbackRate = 0.8; });
   wrap.classList.add('on'); hero.classList.add('has-film');
   var go = function () { if (!v.paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
   go();
